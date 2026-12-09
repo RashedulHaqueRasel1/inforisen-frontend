@@ -1,12 +1,8 @@
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Button from "@/components/ui/button";
+import Reveal from "@/components/common/Reveal";
 
-/**
- * How to Use — placeholder shell.
- * TODO: build out from the Figma design (5 step cards with Roman numerals
- * I–V over a faint world map, each with its own CTA link).
- */
 const STEPS = [
   {
     numeral: "I",
@@ -42,39 +38,59 @@ const STEPS = [
 
 export default function Steps() {
   return (
-    <section className="py-20">
-      <Container>
-        <SectionHeading
-          pill="How does SMM Panel Work?"
-          title={
-            <>
-              Want To Start Placing Orders On Our Panel?{" "}
-              <span className="text-accent">Follow These Easy Steps.</span>
-            </>
-          }
-        />
+    <section className="relative overflow-hidden py-16 lg:py-24">
+      {/* Faint world-map dots backdrop */}
+      <div
+        aria-hidden="true"
+        className="bg-dots pointer-events-none absolute inset-0 opacity-[0.13] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+      />
+      <Container className="relative">
+        <Reveal>
+          <SectionHeading
+            pill="How does SMM Panel Work?"
+            title={
+              <>
+                Want To Start Placing Orders On Our Panel?{" "}
+                <span className="text-accent">Follow These Easy Steps.</span>
+              </>
+            }
+          />
+        </Reveal>
 
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {STEPS.map((step) => (
-            <div
-              key={step.numeral}
-              className="rounded-2xl border border-border bg-card p-6"
-            >
-              <p className="text-4xl font-bold text-accent">{step.numeral}</p>
-              <h3 className="mt-4 text-lg font-semibold text-foreground">
-                {step.title}
-              </h3>
-              <p className="mt-2 text-sm text-muted">{step.text}</p>
-              <p className="mt-4 text-sm font-semibold text-accent">
-                {step.cta}
-              </p>
-            </div>
+          {STEPS.map((step, i) => (
+            <Reveal key={step.numeral} delay={i * 90} className="h-full">
+              <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">
+                <div
+                  aria-hidden="true"
+                  className="bg-dots absolute inset-0 opacity-20"
+                />
+                <div className="relative">
+                  <p className="font-mono text-5xl font-bold text-accent/90 transition-colors group-hover:text-accent">
+                    {step.numeral}
+                  </p>
+                  <h3 className="mt-5 text-lg font-semibold text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted">
+                    {step.text}
+                  </p>
+                  <p className="mt-5 text-sm font-semibold text-accent">
+                    {step.cta} <span aria-hidden="true">→</span>
+                  </p>
+                </div>
+              </div>
+            </Reveal>
           ))}
         </div>
 
-        <div className="mt-10 flex justify-center">
-          <Button>Get Started</Button>
-        </div>
+        <Reveal delay={120}>
+          <div className="mt-10 flex justify-center">
+            <Button size="lg">
+              Get Started <span aria-hidden="true">↗</span>
+            </Button>
+          </div>
+        </Reveal>
       </Container>
     </section>
   );
