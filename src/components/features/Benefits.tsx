@@ -1,68 +1,66 @@
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import Button from "@/components/ui/button";
+import Accordion from "@/components/ui/accordion";
+import Reveal from "@/components/common/Reveal";
 
-/**
- * Who Can Benefit — placeholder shell.
- * TODO: build out from the Figma design (accordion with the first item open:
- * Digital Marketing Agencies, then E-commerce & Local Businesses, Influencers
- * & Content Creators, Musicians & Artists, Startups & New Brands,
- * Non-Profits & Event Organisers).
- */
 const GROUPS = [
-  "Digital Marketing Agencies",
-  "E-commerce & Local Businesses",
-  "Influencers & Content Creators",
-  "Musicians & Artists",
-  "Startups & New Brands",
-  "Non-Profits & Event Organisers",
+  {
+    title: "Digital Marketing Agencies",
+    content:
+      "API access, mass ordering, wholesale pricing and a single dashboard for client work — run every client's growth from one place and keep your margins healthy.",
+  },
+  {
+    title: "E-commerce & Local Businesses",
+    content:
+      "Turn social proof into sales. More followers and engagement on your store's profiles build trust with shoppers before they ever visit your website.",
+  },
+  {
+    title: "Influencers & Content Creators",
+    content:
+      "Grow your audience steadily so brand deals and collaborations come to you. Our panel supports the platforms where your content lives.",
+  },
+  {
+    title: "Musicians & Artists",
+    content:
+      "Get your tracks and videos in front of new listeners with plays, followers and engagement across Spotify, YouTube, TikTok and SoundCloud.",
+  },
+  {
+    title: "Startups & New Brands",
+    content:
+      "Launch with social proof from day one. Affordable growth means a new brand can look established while it is still finding its first customers.",
+  },
+  {
+    title: "Non-Profits & Event Organisers",
+    content:
+      "Spread your message further on a tight budget. Reach more supporters, fill more seats and grow your community without overspending.",
+  },
 ];
 
 export default function Benefits() {
   return (
-    <section className="py-20">
+    <section className="py-16 lg:py-24">
       <Container>
-        <div className="grid items-start gap-12 lg:grid-cols-2">
-          <div>
-            <SectionHeading
-              align="left"
-              pill="Who can benefit"
-              title="Who Can Benefit From Our SMM Services?"
-              description="From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social media growth at a price that makes sense for their budget."
-            />
-            <div className="mt-8">
-              <Button>Don&apos;t Wait</Button>
-            </div>
-          </div>
-
-          <div className="space-y-3">
-            {GROUPS.map((group, index) => (
-              <div
-                key={group}
-                className={
-                  index === 0
-                    ? "rounded-2xl border border-accent/40 bg-card p-5"
-                    : "rounded-2xl border border-border bg-card p-5"
-                }
-              >
-                <p
-                  className={
-                    index === 0
-                      ? "font-semibold text-accent"
-                      : "font-semibold text-foreground"
-                  }
-                >
-                  {group}
-                </p>
-                {index === 0 ? (
-                  <p className="mt-2 text-sm text-muted">
-                    API access, mass ordering, wholesale pricing and a single
-                    dashboard for client work.
-                  </p>
-                ) : null}
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+          <Reveal>
+            <div>
+              <SectionHeading
+                align="left"
+                pill="Who can benefit"
+                title="Who Can Benefit From Our SMM Services?"
+                description="From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social media growth at a price that makes sense for their budget."
+              />
+              <div className="mt-8">
+                <Button size="lg">
+                  Don&apos;t Wait <span aria-hidden="true">↗</span>
+                </Button>
               </div>
-            ))}
-          </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120}>
+            <Accordion items={GROUPS} defaultOpen={0} />
+          </Reveal>
         </div>
       </Container>
     </section>
