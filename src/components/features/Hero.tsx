@@ -33,7 +33,7 @@ const PLATFORM_CHIPS = [
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-hidden pt-6 pb-20 lg:pt-10 lg:pb-28">
+    <section id="home" className="relative overflow-hidden py-24">
       {/* Decorative dotted glow, top-left */}
       <div
         aria-hidden="true"
@@ -52,30 +52,28 @@ export default function Hero() {
           </p>
         </Reveal>
 
-        <div className="mt-10 grid items-center gap-14 lg:mt-14 lg:grid-cols-2 lg:gap-8">
-          {/* Copy */}
+        <div className="mt-10 grid grid-cols-1 items-center gap-14 lg:mt-14 lg:grid-cols-2 lg:gap-8">
+          {/* Copy — 654px wide per Figma */}
           <Reveal>
-            <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-              <span className="inline-flex items-center rounded-full border border-accent/40 bg-card px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
+            <div className="flex max-w-[654px] flex-col items-center text-center lg:items-start lg:text-left">
+              <span className="inline-flex items-center rounded-lg border border-pill-border bg-primary-black px-4 py-1.5 text-xs font-semibold tracking-[0.15em] text-accent uppercase">
                 World&apos;s #1 SMM Panel
               </span>
-              <h1 className="mt-6 text-4xl leading-[1.05] font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[4.25rem]">
+              <h1 className="mt-6 font-display text-[48px] leading-[1.2] font-normal text-white">
                 World&apos;s Best and{" "}
-                <span className="bg-gradient-to-r from-accent-light via-accent to-accent-deep bg-clip-text text-transparent">
-                  Cheapest SMM Panel
-                </span>{" "}
+                <span className="text-accent">Cheapest SMM Panel</span>{" "}
                 Services Provider
               </h1>
-              <p className="mt-6 max-w-xl text-base text-muted sm:text-lg">
+              <p className="mt-6 max-w-xl text-base leading-[1.6] text-muted">
                 4,562+ services across 12 platforms. 2.4M+ orders delivered
                 $0.01/1K. Orders begin in 1 minute.
               </p>
               <div className="mt-8 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
-                <Button size="lg">
+                <Button size="lg" className="w-[206px]">
                   <LockIcon />
                   Sign In
                 </Button>
-                <Button variant="outline" size="lg">
+                <Button variant="outline" size="lg" className="w-[200px] px-4 whitespace-nowrap">
                   Create An Account
                 </Button>
               </div>
@@ -98,9 +96,14 @@ export default function Hero() {
             </div>
           </Reveal>
 
-          {/* Visual */}
+          {/* Visual — 730x754 per Figma */}
           <Reveal delay={150}>
-            <div className="relative mx-auto w-full max-w-[560px]">
+            <div className="relative mx-auto w-full max-w-[730px]">
+              {/* Hero glow (radial gradient from Figma) */}
+              <div
+                aria-hidden="true"
+                className="hero-glow pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-25 blur-3xl"
+              />
               {/* Dotted globe */}
               <div
                 aria-hidden="true"
@@ -134,12 +137,12 @@ export default function Hero() {
                   >
                     <defs>
                       <linearGradient id="chartLine" x1="0" y1="0" x2="1" y2="0">
-                        <stop offset="0%" stopColor="#ffa940" />
-                        <stop offset="100%" stopColor="#ff4d00" />
+                        <stop offset="0%" stopColor="#ffb558" />
+                        <stop offset="100%" stopColor="#fe6511" />
                       </linearGradient>
                       <linearGradient id="chartFill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#ff7a00" stopOpacity="0.35" />
-                        <stop offset="100%" stopColor="#ff7a00" stopOpacity="0" />
+                        <stop offset="0%" stopColor="#ff8a3d" stopOpacity="0.35" />
+                        <stop offset="100%" stopColor="#ff8a3d" stopOpacity="0" />
                       </linearGradient>
                     </defs>
                     <path
@@ -154,8 +157,8 @@ export default function Hero() {
                       strokeLinecap="round"
                       strokeLinejoin="round"
                     />
-                    <circle cx="320" cy="12" r="6" fill="#ff7a00" />
-                    <circle cx="320" cy="12" r="11" fill="none" stroke="#ff7a00" strokeOpacity="0.4" />
+                    <circle cx="320" cy="12" r="6" fill="#ff8a3d" />
+                    <circle cx="320" cy="12" r="11" fill="none" stroke="#ff8a3d" strokeOpacity="0.4" />
                   </svg>
 
                   <div className="mt-4 flex items-end justify-between gap-3">

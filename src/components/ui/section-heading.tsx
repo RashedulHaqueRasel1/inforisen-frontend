@@ -10,9 +10,12 @@ export interface SectionHeadingProps {
 }
 
 /**
- * Section heading with the pill / eyebrow label used across the landing page:
- * small uppercase orange text on a dark pill with a thin orange border,
- * above a large centred heading.
+ * Section heading per the Figma spec:
+ * - Pill: Geist SemiBold 600, 12px, letter-spacing 15%, #FF8A3D;
+ *   fill #231F20, border 1px #8F542E, radius 8px, padding 6px 16px.
+ * - H2: Geist Mono Medium 500, 28px, line-height 140%,
+ *   letter-spacing -4%, centred.
+ * - Body: Geist Medium 500, 16px, line-height 150-160%, #D2D2D2.
  */
 export default function SectionHeading({
   pill,
@@ -29,14 +32,16 @@ export default function SectionHeading({
         className,
       )}
     >
-      <span className="inline-flex items-center rounded-full border border-accent/40 bg-card px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
+      <span className="inline-flex items-center rounded-lg border border-pill-border bg-primary-black px-4 py-1.5 text-xs font-semibold tracking-[0.15em] text-accent uppercase">
         {pill}
       </span>
-      <h2 className="max-w-3xl font-mono text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+      <h2 className="max-w-3xl font-mono text-[28px] leading-[1.4] font-medium tracking-[-0.04em] text-foreground">
         {title}
       </h2>
       {description ? (
-        <p className="max-w-2xl text-base text-muted sm:text-lg">{description}</p>
+        <p className="max-w-2xl text-base leading-[1.6] text-muted">
+          {description}
+        </p>
       ) : null}
     </div>
   );

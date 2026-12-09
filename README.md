@@ -3,10 +3,11 @@
 Pixel-perfect recreation of the Inforisen SMM Panel landing page, built from the
 Figma design file as the **Frontend Developer Intern task** for Inforisen.
 
-> **Status: scaffold / in progress.** The project structure, design tokens and
-> section shells are in place. Sections are being built out one by one from the
-> Figma design, with exact colours, typography and spacing taken from Figma
-> Dev Mode / Inspect.
+> **Status: built.** All 15 sections are implemented from the Figma design
+> (desktop-first, then responsive), with interactive platform tabs, both
+> accordions and the testimonial carousel working. Design-token values are
+> still approximate (observed visually); exact hex codes and font families
+> from Figma Dev Mode / Inspect will replace them when available.
 
 ## Stack
 
@@ -47,7 +48,7 @@ src/
 
 ## Sections
 
-Header · Hero · Stats · SMM Panel Services · How to Use (5 steps) ·
+Header · Hero · #1 Global Growth Platform · Stats · SMM Panel Services · How to Use (5 steps) ·
 Payment Methods · Story · Advantages · Key Features · Who Can Benefit ·
 Affiliate & Child Panel · Why Choose Us · Client Feedback (testimonials) ·
 Countries · FAQ · Blogs · Payments strip · Footer
@@ -55,9 +56,17 @@ Countries · FAQ · Blogs · Payments strip · Footer
 ## Design
 
 - Dark theme (near-black background), vivid orange gradient accent.
-- Design tokens live in `src/app/globals.css` as CSS variables. The values
-  there are approximate (observed visually); exact hex codes and font families
-  are being read from Figma Inspect and will replace them.
+- Design tokens live in `src/app/globals.css` as CSS variables — **exact
+  values read from the Figma Properties panel (09 Dec 2026)**: page
+  background #000000, Primary-Black #231F20, accent orange #FF8A3D,
+  button gradient #FF8A3D → #FE6511, border gradient #FDF5A6 → #FF8A3D,
+  body text #D2D2D2, Dark-White #F7F2F2, pill border #8F542E.
+  Fonts (next/font/google): Poetsen One (H1), Geist (body/nav/buttons),
+  Geist Mono (section headings), Inter (logo).
+- Still unknown (Figma Dev Mode is gated): gradient angles and the H1 fill
+  hex — left-to-right gradients and a solid #FF8A3D H1 span are used.
+  Card fill #141414 and general border #262626 were not shown in the
+  Properties panel and remain the only unconfirmed values.
 - Figma file: `inforisen frontend task ( intern)`
 
 ## Deployment

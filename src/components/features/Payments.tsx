@@ -53,7 +53,7 @@ function orbitStyle(ring: number, angleDeg: number): React.CSSProperties {
 
 export default function Payments() {
   return (
-    <section id="payments" className="relative overflow-hidden py-16 lg:py-24">
+    <section id="payments" className="relative overflow-hidden py-[75px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-accent/5 blur-3xl"
@@ -61,11 +61,11 @@ export default function Payments() {
       <Container>
         <Reveal>
           <div className="flex flex-col items-center text-center">
-            <h2 className="max-w-2xl font-mono text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="max-w-2xl font-mono text-[28px] leading-[1.4] font-medium tracking-[-0.04em] text-foreground">
               For International User and{" "}
               <span className="text-accent">Local Users</span>
             </h2>
-            <p className="mt-5 max-w-3xl leading-relaxed text-muted sm:text-lg">
+            <p className="mt-5 max-w-3xl text-base leading-[1.6] text-muted">
               Visa, Mastercard, American Express, UnionPay, bKash, Nagad,
               Rocket, Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB,
               CityTouch, Dmoney, MCash, DBL Nexus, and MeghnaPay — all accepted.
@@ -80,10 +80,10 @@ export default function Payments() {
           </div>
         </Reveal>
 
-        {/* Orbit visual (desktop) */}
+        {/* Orbit visual (desktop) — EPS card: radius 20px, border 2px #FF8A3D, fill #000000, padding 40px */}
         <Reveal delay={120}>
           <div
-            className="relative mx-auto mt-14 hidden aspect-[2/1] w-full max-w-4xl md:block"
+            className="relative mx-auto mt-14 hidden aspect-[2/1] w-full max-w-4xl rounded-[20px] border-2 border-accent bg-black p-10 md:block"
             aria-hidden="true"
           >
             {/* Concentric ellipses */}

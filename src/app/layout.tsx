@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Inter, Geist, Geist_Mono, Poetsen_One } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -8,9 +8,22 @@ const inter = Inter({
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const geist = Geist({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+  display: "swap",
+});
+
+const poetsenOne = Poetsen_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-poetsen-one",
   display: "swap",
 });
 
@@ -28,7 +41,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${inter.variable} ${jetbrainsMono.variable}`}
+        className={`${inter.variable} ${geist.variable} ${geistMono.variable} ${poetsenOne.variable}`}
       >
         {children}
       </body>

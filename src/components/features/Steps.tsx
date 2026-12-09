@@ -38,11 +38,11 @@ const STEPS = [
 
 export default function Steps() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden py-[75px]">
       {/* Faint world-map dots backdrop */}
       <div
         aria-hidden="true"
-        className="bg-dots pointer-events-none absolute inset-0 opacity-[0.13] [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
+        className="bg-dots pointer-events-none absolute inset-0 opacity-10 [mask-image:radial-gradient(ellipse_at_center,black,transparent_75%)]"
       />
       <Container className="relative">
         <Reveal>
@@ -57,7 +57,7 @@ export default function Steps() {
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="mt-[60px] grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((step, i) => (
             <Reveal key={step.numeral} delay={i * 90} className="h-full">
               <div className="group relative h-full overflow-hidden rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50">

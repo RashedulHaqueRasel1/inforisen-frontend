@@ -14,7 +14,7 @@ const STATS = [
 
 export default function Stats() {
   return (
-    <section className="py-14 lg:py-20">
+    <section className="py-[75px]">
       <Container>
         <Reveal>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

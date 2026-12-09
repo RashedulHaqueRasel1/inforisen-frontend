@@ -1,38 +1,70 @@
 @import "tailwindcss";
 
 /*
- * Design tokens — APPROXIMATE values observed visually from the Figma file
- * ("inforisen frontend task ( intern)", 1 frame "# Home", 1920px desktop).
- * Exact hex codes, font families and spacing will be replaced with the values
- * read from Figma Dev Mode / Inspect once sign-in is available.
- * Do not treat the values below as exact Figma values.
+ * Design tokens — EXACT values read from the Figma file
+ * ("inforisen frontend task ( intern)", 1 frame "# Home", 1920px desktop)
+ * via the Properties panel on 09 Dec 2026 (signed in as Rasel).
+ *
+ * Figma variables:
+ * - Page background (Public-Page-BG-Dark): #000000
+ * - Primary-Black (pill fills, hero background gradient base): #231F20
+ * - Primary-Color-Dark (accent orange): #FF8A3D
+ * - Button-Gradient: linear #FF8A3D -> #FE6511
+ * - Dark-Border-Gradient (secondary button border, image-container borders):
+ *   linear #FDF5A6 -> #FF8A3D
+ * - Dark-Body-text: #D2D2D2
+ * - Dark-White (nav, button labels): #F7F2F2
+ * - Border-Color (pill borders): #8F542E
+ * - Other hexes seen: #FF7700 (divider gradient centre), #C8A15D (divider
+ *   shadow), #FDF5A6, #666666, #FE6511
+ * - Primary button shadows: #FF8A3D 16% (0 4px 4px) and #FF8A3D 20%
+ *   (0 24.72px 32.26px)
+ * - Hero glow radial gradient: #FFCA61, #FFC55F, #FFB558, #FF9C4D, #FF793E,
+ *   #FF773D
+ *
+ * Still unknown (Dev Mode itself is gated): gradient angles and the H1 fill
+ * hex — the visual defaults below (left-to-right gradients, solid #FF8A3D
+ * for the H1 span) are used until those are read.
+ * Card fill #141414 and general border #262626 are the only values not
+ * read from Figma (no card hex was shown in the Properties panel).
  */
 :root {
-  /* Page background: near-black / very dark charcoal */
-  --background: #0a0a0a;
-  /* Card background: slightly lighter dark grey */
-  --card: #1a1a1a;
-  /* Primary accent: vivid orange gradient (approx) */
-  --accent: #ff7a00;
-  --accent-deep: #ff4d00;
-  --accent-light: #ffa940;
+  /* Page background: Public-Page-BG-Dark */
+  --background: #000000;
+  /* Card background (not read from Figma — see note above) */
+  --card: #141414;
+  /* Primary-Black: pill fills, hero background gradient base */
+  --primary-black: #231f20;
+  /* Primary-Color-Dark accent orange */
+  --accent: #ff8a3d;
+  --accent-deep: #fe6511;
+  --accent-light: #ffb558;
   /* Text */
-  --foreground: #ffffff;
-  --muted: #a1a1aa;
+  --foreground: #f7f2f2;
+  --muted: #d2d2d2;
+  /* General border (not read from Figma — see note above) */
   --border: #262626;
+  /* Pill border (Border-Color) */
+  --pill-border: #8f542e;
+  /* Divider gradient centre */
+  --divider-orange: #ff7700;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-card: var(--card);
+  --color-primary-black: var(--primary-black);
   --color-accent: var(--accent);
   --color-accent-deep: var(--accent-deep);
   --color-accent-light: var(--accent-light);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-border: var(--border);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", monospace;
+  --color-pill-border: var(--pill-border);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", monospace;
+  --font-display: var(--font-poetsen-one), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-inter: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -42,7 +74,8 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -63,7 +96,7 @@ body {
 .bg-dots-orange {
   background-image: radial-gradient(
     circle,
-    rgba(255, 122, 0, 0.35) 1px,
+    rgba(255, 138, 61, 0.35) 1px,
     transparent 1px
   );
   background-size: 22px 22px;
@@ -81,6 +114,42 @@ body {
 .text-outline {
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+}
+
+/* Divider: 1400x1, gradient #000000 -> #FF7700 -> #000000 */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, #000000, #ff7700, #000000);
+}
+
+/* Gold gradient border (Dark-Border-Gradient #FDF5A6 -> #FF8A3D):
+ * secondary button border and image-container borders. */
+.border-gradient-gold {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#000000, #000000) padding-box,
+    linear-gradient(90deg, #fdf5a6, #ff8a3d) border-box;
+}
+
+/* Same gradient border, but with the card fill behind it (showcase card). */
+.border-gradient-gold-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#141414, #141414) padding-box,
+    linear-gradient(90deg, #fdf5a6, #ff8a3d) border-box;
+}
+
+/* Hero glow: radial gradient from the Figma hero image */
+.hero-glow {
+  background: radial-gradient(
+    circle,
+    #ffca61 0%,
+    #ffc55f 18%,
+    #ffb558 36%,
+    #ff9c4d 54%,
+    #ff793e 74%,
+    #ff773d 100%
+  );
 }
 
 /* ---------- Scroll-reveal animation ---------- */
@@ -143,10 +212,10 @@ body {
 @keyframes glow-pulse {
   0%,
   100% {
-    box-shadow: 0 0 24px rgba(255, 122, 0, 0.25);
+    box-shadow: 0 0 24px rgba(255, 138, 61, 0.25);
   }
   50% {
-    box-shadow: 0 0 48px rgba(255, 122, 0, 0.45);
+    box-shadow: 0 0 48px rgba(255, 138, 61, 0.45);
   }
 }
 

@@ -163,7 +163,7 @@ export default function Services() {
   const active = PLATFORMS.find((p) => p.id === activeId) ?? PLATFORMS[0];
 
   return (
-    <section id="services" className="relative overflow-hidden py-16 lg:py-24">
+    <section id="services" className="relative overflow-hidden py-[75px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-1/3 -left-40 h-96 w-96 rounded-full bg-accent/5 blur-3xl"
@@ -198,9 +198,9 @@ export default function Services() {
                 aria-selected={activeId === platform.id}
                 onClick={() => setActiveId(platform.id)}
                 className={cn(
-                  "cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200",
+                  "flex h-14 cursor-pointer items-center rounded-full border px-5 text-sm font-semibold transition-all duration-200",
                   activeId === platform.id
-                    ? "border-transparent bg-gradient-to-r from-accent-light via-accent to-accent-deep text-white shadow-lg shadow-accent/30"
+                    ? "border-transparent bg-gradient-to-r from-accent to-accent-deep text-white shadow-lg shadow-accent/30"
                     : "border-border bg-card text-muted hover:border-accent/50 hover:text-foreground",
                 )}
               >
@@ -210,10 +210,13 @@ export default function Services() {
           </div>
         </Reveal>
 
+        {/* Divider: 1400x1 gradient #000 -> #FF7700 -> #000 */}
+        <div aria-hidden="true" className="divider-gradient mt-10 w-full" />
+
         {/* Showcase */}
-        <Reveal delay={150}>
-          <div className="mt-10 overflow-hidden rounded-[2rem] border border-border bg-card">
-            <div className="grid lg:grid-cols-2">
+        <Reveal delay={150} className="mt-10">
+          <div className="border-gradient-gold-card overflow-hidden rounded-[2rem]">
+            <div className="grid grid-cols-1 lg:grid-cols-2">
               {/* Visual panel */}
               <div
                 className={cn(
@@ -241,10 +244,10 @@ export default function Services() {
 
               {/* Copy */}
               <div className="flex flex-col items-start justify-center p-8 sm:p-10 lg:p-12">
-                <h3 className="font-mono text-2xl font-bold text-accent sm:text-3xl">
+                <h3 className="text-2xl font-semibold text-accent">
                   {active.heading}
                 </h3>
-                <p className="mt-4 leading-relaxed text-muted">{active.copy}</p>
+                <p className="mt-4 leading-[1.6] text-muted">{active.copy}</p>
                 <Button className="mt-7">
                   Our {active.name} Service <span aria-hidden="true">↗</span>
                 </Button>

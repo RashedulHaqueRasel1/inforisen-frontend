@@ -11,10 +11,12 @@ import Advantages from "@/components/features/Advantages";
 import Features from "@/components/features/Features";
 import Benefits from "@/components/features/Benefits";
 import Affiliate from "@/components/features/Affiliate";
+import Reviews from "@/components/features/Reviews";
 import Testimonials from "@/components/features/Testimonials";
 import Countries from "@/components/features/Countries";
 import Faq from "@/components/features/Faq";
 import Blogs from "@/components/features/Blogs";
+import PaymentStrip from "@/components/features/PaymentStrip";
 
 export default function Home() {
   return (
@@ -32,10 +34,12 @@ export default function Home() {
         <Features />
         <Benefits />
         <Affiliate />
+        <Reviews />
         <Testimonials />
         <Countries />
         <Faq />
         <Blogs />
+        <PaymentStrip />
       </main>
       <Footer />
     </div>

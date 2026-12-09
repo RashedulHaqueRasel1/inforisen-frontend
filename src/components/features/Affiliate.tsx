@@ -11,13 +11,13 @@ const AFFILIATE_STATS = [
 
 export default function Affiliate() {
   return (
-    <section className="relative overflow-hidden py-16 lg:py-24">
+    <section className="relative overflow-hidden py-[75px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-10 -right-32 h-80 w-80 rounded-full bg-accent/10 blur-3xl"
       />
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div>
               <SectionHeading

@@ -5,13 +5,13 @@ import Reveal from "@/components/common/Reveal";
 
 export default function Story() {
   return (
-    <section id="story" className="relative overflow-hidden py-16 lg:py-24">
+    <section id="story" className="relative overflow-hidden py-[75px]">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute -top-20 right-0 h-80 w-80 rounded-full bg-accent/5 blur-3xl"
       />
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <Reveal>
             <div>
               <SectionHeading
