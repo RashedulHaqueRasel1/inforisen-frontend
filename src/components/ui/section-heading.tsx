@@ -32,7 +32,7 @@ export default function SectionHeading({
       <span className="inline-flex items-center rounded-full border border-accent/40 bg-card px-4 py-1.5 text-xs font-semibold tracking-widest text-accent uppercase">
         {pill}
       </span>
-      <h2 className="max-w-3xl text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+      <h2 className="max-w-3xl font-mono text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (

@@ -1,6 +1,7 @@
 import Header from "@/components/shared/Header";
 import Footer from "@/components/shared/Footer";
 import Hero from "@/components/features/Hero";
+import Growth from "@/components/features/Growth";
 import Stats from "@/components/features/Stats";
 import Services from "@/components/features/Services";
 import Steps from "@/components/features/Steps";
@@ -21,6 +22,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <Growth />
         <Stats />
         <Services />
         <Steps />
