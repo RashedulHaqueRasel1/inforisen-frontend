@@ -1,6 +1,7 @@
 import Button, { LockIcon } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 
 /* Figma "SMM Panel Services Provider" (1:10817): 1920x705, padding 62 / 260, gap 241. */
 export default function Story() {
@@ -33,8 +34,9 @@ export default function Story() {
                     market was missing.
                   </p>
                   <p>
-                    Today, a team of 10 runs the platform 24/7, delivering 2.4M+ orders across 20+
-                    countries, including the USA, UK, India, Thailand, Philippines, and Nigeria. We
+                    Today, a team of <CountUp target={10} /> runs the platform 24/7, delivering{" "}
+                    <CountUp target={2.4} decimals={1} suffix="M+" /> orders across{" "}
+                    <CountUp target={20} suffix="+" /> countries, including the USA, UK, India, Thailand, Philippines, and Nigeria. We
                     never ask for your password or bank details. Our Trade License is publicly
                     listed, and every transaction runs through verified payment gateways.
                   </p>

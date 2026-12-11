@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Image from "next/image";
 import Button, { LockIcon } from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
+import CountUp from "@/components/common/CountUp";
 
 
 const u = (px: number) => `${(px / 7.3).toFixed(3)}cqw`;
@@ -178,7 +179,7 @@ export default function Hero() {
         />
 
 
-        <div className="absolute top-[207px] left-1/2 size-[1280px] -translate-x-1/2 rounded-full opacity-70 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.5)_0%,black_18%,rgba(0,0,0,0.55)_45%,transparent_64%)]">
+        <div className="absolute top-[207px] left-1/2 size-[1280px] -translate-x-1/2 rounded-full opacity-50 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.45)_0%,black_18%,rgba(0,0,0,0.5)_45%,transparent_64%)]">
 
           <Image
             src="/images/hero/hero-world.svg"
@@ -192,11 +193,11 @@ export default function Hero() {
         </div>
 
 
-        <div className="absolute top-0 left-1/2 h-full w-[1920px] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] lg:h-[960px]">
+        <div className="absolute top-0 left-1/2 h-full w-[1920px] max-w-none -translate-x-1/2 opacity-55 [mask-image:linear-gradient(to_bottom,transparent_0%,black_18%,black_45%,transparent_88%)] lg:h-[960px]">
           {HERO_BG_STRIPS.map((left) => (
             <div
               key={left}
-              className="absolute inset-y-0 w-[84px] border-l border-white/[0.05] bg-gradient-to-b from-white/[0.05] via-[#666666]/[0.04] to-transparent backdrop-blur-[5px]"
+              className="absolute inset-y-0 w-[84px] border-l border-white/[0.025] bg-gradient-to-b from-white/[0.02] via-[#666666]/[0.015] to-transparent backdrop-blur-[4px]"
               style={{ left }}
             />
           ))}
@@ -217,10 +218,15 @@ export default function Hero() {
               </div>
               <div className="flex max-w-[577px] flex-col gap-2 text-sm leading-[1.6] font-medium text-[#d2d2d2] sm:text-base">
                 <p>
-                  4,562+ services across 12 platforms. 2.4M+ orders delivered.
+                  <CountUp target={4562} suffix="+" duration={2200} immediate /> services across{" "}
+                  <CountUp target={12} duration={1800} immediate /> platforms.{" "}
+                  <CountUp target={2.4} decimals={1} suffix="M+" duration={2200} immediate /> orders delivered.
                   Starting at $0.01/1K. Orders begin in 1 minute.
                 </p>
-                <p>Special Offer: Deposit $100 and get a 5% Bonus instantly.</p>
+                <p>
+                  Special Offer: Deposit <CountUp target={100} prefix="$" duration={2000} immediate /> and get a{" "}
+                  <CountUp target={5} suffix="%" duration={1600} immediate /> Bonus instantly.
+                </p>
               </div>
             </div>
             <div className="flex w-full max-w-[360px] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">

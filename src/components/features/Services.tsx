@@ -177,12 +177,11 @@ function Showcase({ platform }: { platform: Platform }) {
         alt=""
         width={440}
         height={306}
-        loading="eager"
         className="absolute top-[161px] left-[100.82px] h-[306px] w-[440px] max-w-none"
       />
       {/* Character, lower part clipped to the orange card */}
       <div className="absolute top-0 left-[125px] h-[488px] w-[325px] -scale-x-100 [clip-path:inset(161px_0_21px_0)]">
-        <Image src="/images/services/character-laptop.png" alt="" fill loading="eager" sizes="325px" className="object-cover" />
+        <Image src="/images/services/character-laptop.png" alt="" fill sizes="325px" className="object-cover" />
       </div>
       <Rocket clip />
       <div className="absolute top-[52.19px] left-[2.01px] flex size-[246.615px] items-center justify-center">
@@ -191,7 +190,6 @@ function Showcase({ platform }: { platform: Platform }) {
           alt=""
           width={400}
           height={400}
-          loading="eager"
           sizes="181px"
           className="size-[181px] max-w-none shrink-0 -rotate-[29.46deg] object-cover"
         />
@@ -201,7 +199,6 @@ function Showcase({ platform }: { platform: Platform }) {
         alt=""
         width={600}
         height={600}
-        loading="eager"
         sizes="297px"
         className="absolute top-[262px] left-[-37px] size-[297px] max-w-none -scale-x-100 object-cover"
       />
@@ -211,7 +208,6 @@ function Showcase({ platform }: { platform: Platform }) {
           alt="Facebook"
           width={400}
           height={407}
-          loading="eager"
           sizes="199px"
           className="absolute top-[71px] left-[373.82px] h-[202px] w-[199px] max-w-none object-cover"
         />
@@ -227,7 +223,6 @@ function Showcase({ platform }: { platform: Platform }) {
           alt="Marketer holding a laptop"
           width={832}
           height={1248}
-          loading="eager"
           sizes="325px"
           className="absolute top-0 left-[-0.05%] h-[104.5%] w-[100.1%] max-w-none"
         />
@@ -253,7 +248,6 @@ function Rocket({ clip = false }: { clip?: boolean }) {
               alt=""
               width={440}
               height={440}
-              loading="eager"
               sizes="220px"
               className="absolute top-[-4.11%] left-[-4.86%] size-[109.59%] max-w-none"
             />

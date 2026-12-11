@@ -1,12 +1,22 @@
+import type { ReactNode } from "react";
 import Image from "next/image";
 import Button, { ArrowUpRight, LockIcon } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 import { cn } from "@/lib/utils";
 
 /* Figma "How to Use Our SMM Panel" (1:9800). Step 5 reuses the "IV" badge
  * exactly as it appears in the Figma file. */
-const STEPS = [
+const STEPS: Array<{
+  badge: string;
+  badgeTop: string;
+  title: string;
+  text: ReactNode[];
+  textWidth: string;
+  cta: string;
+  primary?: boolean;
+}> = [
   {
     badge: "badge-1",
     badgeTop: "top-[35px]",
@@ -20,7 +30,13 @@ const STEPS = [
     badge: "badge-2",
     badgeTop: "top-10",
     title: "Add Funds",
-    text: ["Deposit from as little as $1 using 10+ payment methods. Balance updates", "instantly."],
+    text: [
+      <>
+        Deposit from as little as <CountUp target={1} prefix="$" /> using{" "}
+        <CountUp target={10} suffix="+" /> payment methods. Balance updates
+      </>,
+      "instantly.",
+    ],
     textWidth: "max-w-[550px]",
     cta: "Check Payment Methods",
   },
@@ -28,7 +44,13 @@ const STEPS = [
     badge: "badge-3",
     badgeTop: "top-10",
     title: "Browse Our Services",
-    text: ["4,562+ services across 12 platforms — find the right service for your", "campaign."],
+    text: [
+      <>
+        <CountUp target={4562} suffix="+" /> services across{" "}
+        <CountUp target={12} /> platforms — find the right service for your
+      </>,
+      "campaign.",
+    ],
     textWidth: "max-w-[550px]",
     cta: "Check Our Service",
   },
@@ -36,7 +58,12 @@ const STEPS = [
     badge: "badge-4",
     badgeTop: "top-10",
     title: "Place Your Order",
-    text: ["Pick your platform, paste your link, and set your quantity. Done in under", "60 seconds."],
+    text: [
+      "Pick your platform, paste your link, and set your quantity. Done in under",
+      <>
+        <CountUp target={60} /> seconds.
+      </>,
+    ],
     textWidth: "max-w-[550px]",
     cta: "Sign Up Now",
   },
@@ -59,7 +86,6 @@ export default function Steps() {
         alt=""
         width={1400}
         height={1232}
-        loading="eager"
         className="pointer-events-none absolute top-[212px] left-1/2 h-auto w-[1400px] max-w-none -translate-x-1/2"
       />
 
@@ -86,7 +112,6 @@ export default function Steps() {
                   alt=""
                   width={942}
                   height={706}
-                  loading="eager"
                   className="pointer-events-none absolute top-[-1px] left-[calc(50%+156px)] -z-10 h-[706px] w-[942px] max-w-none -translate-x-1/2"
                 />
                 <div className={cn("flex w-full flex-col gap-3", step.textWidth)}>

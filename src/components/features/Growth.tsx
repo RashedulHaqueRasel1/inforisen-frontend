@@ -2,6 +2,7 @@ import Image from "next/image";
 import Button, { ArrowUpRight } from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 
 
 const STARS = [
@@ -56,8 +57,8 @@ export default function Growth() {
           <div className="flex max-w-[584px] flex-col items-start gap-6">
             <p className="text-base leading-[1.5] font-medium text-[#d2d2d2]">
               We started as a wholesale SMM panel built for resellers. We grew
-              into a platform trusted by creators, agencies, and brands across
-              20+ countries,{" "}
+              into a platform trusted by creators, agencies, and brands across{" "}
+              <CountUp target={20} suffix="+" /> countries,{" "}
               <br className="hidden lg:block" />
               with one dashboard, fast delivery, and pricing that
               actually leaves room for profit.

@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import Button, { ArrowUpRight } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 
 /* Orbit visual (Figma 1:10660) is 1400x524. Positions use container-query
  * units (1cqw = 14px at full width) so it scales as one piece. */
@@ -96,7 +97,9 @@ export default function Payments() {
             pill="Payment Methods"
             title={
               <>
-                <span className="text-accent">10+ Payment Methods Available</span>
+                <span className="text-accent">
+                  <CountUp target={10} suffix="+" /> Payment Methods Available
+                </span>
                 <br />
                 For International User and Local Users
               </>

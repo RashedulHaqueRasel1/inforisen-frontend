@@ -1,20 +1,39 @@
+import type { ReactNode } from "react";
 import Button, { ArrowUpRight } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 import { cn } from "@/lib/utils";
 
 const DIR = "/images/power";
 
 /* Icon size inside the 80px tile, per Figma. */
-const ADVANTAGES = [
+const ADVANTAGES: Array<{
+  id: string;
+  title: ReactNode;
+  text: ReactNode;
+  icon: string;
+  w: number;
+  h: number;
+}> = [
   {
+    id: "quality",
     title: "High-Quality Engagements",
-    text: "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
+    text: (
+      <>
+        Every service on our panel delivers real-looking engagement backed by both real accounts and
+        bot-based sources, whichever fits your goal. Drop rates stay below{" "}
+        <CountUp target={5} suffix="%" /> across most services, meaning the numbers
+        you order hold after delivery. Whether you need volume at speed or quality that lasts, both
+        options are available on the same panel.
+      </>
+    ),
     icon: `${DIR}/star.svg`,
     w: 36,
     h: 36,
   },
   {
+    id: "wide-range",
     title: "Wide Range of Services",
     text: "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
     icon: `${DIR}/wide-range.svg`,
@@ -22,6 +41,7 @@ const ADVANTAGES = [
     h: 36,
   },
   {
+    id: "dashboard",
     title: "User-Friendly Dashboard",
     text: "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no switching between pages. First-time users find their way around without any guidance",
     icon: `${DIR}/dashboard.svg`,
@@ -29,20 +49,34 @@ const ADVANTAGES = [
     h: 36,
   },
   {
+    id: "cost-effective",
     title: "Cost-Effective SMM Services  (From $0.01)",
-    text: "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
+    text: (
+      <>
+        You do not need a big budget to grow on social media. Every service on our panel starts at
+        just $0.01, with a minimum order of <CountUp target={100} /> units, so you
+        can test any service without overspending. Regular buyers get exclusive discounts, and bulk
+        orders run at wholesale rates, meaning the more you order, the more you save.
+      </>
+    ),
     icon: `${DIR}/cost-effective.png`,
     w: 60,
     h: 60,
   },
   {
-    title: "10+ methods Payment Systems",
+    id: "payment-systems",
+    title: (
+      <>
+        <CountUp target={10} suffix="+" /> methods Payment Systems
+      </>
+    ),
     text: "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
     icon: `${DIR}/payment-phone.png`,
     w: 73,
     h: 80,
   },
   {
+    id: "orders-start",
     title: "Orders start in 1 minute",
     text: "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
     icon: `${DIR}/power-button.png`,
@@ -50,22 +84,52 @@ const ADVANTAGES = [
     h: 60,
   },
   {
-    title: "Avg response under 5 minutes (24/7 Support)",
-    text: "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
+    id: "support",
+    title: (
+      <>
+        Avg response under <CountUp target={5} /> minutes (24/7 Support)
+      </>
+    ),
+    text: (
+      <>
+        Our support team is available around the clock across Telegram and Facebook. Reach us on
+        Telegram, and most responses come back instantly maximum wait time is{" "}
+        <CountUp target={5} /> minutes. Whether you are troubleshooting an order at
+        midnight or managing a campaign over the weekend, someone is always ready. Support is
+        available in English, Bangla, Hindi, and Urdu.
+      </>
+    ),
     icon: `${DIR}/telephone.png`,
     w: 50,
     h: 50,
   },
   {
+    id: "refund",
     title: "Refund Opportunity",
-    text: "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
+    text: (
+      <>
+        Every order on our panel is covered. If your order fails, delivers partially, or runs into a
+        payment issue, you are eligible for a refund, no exceptions. Submit your request directly
+        from the dashboard or contact our support team, and the amount gets credited to your panel
+        balance within <CountUp target={12} /> hours. Every service qualifies, no
+        fine print.
+      </>
+    ),
     icon: `${DIR}/refund.png`,
     w: 70,
     h: 70,
   },
   {
+    id: "country-specific",
     title: "Country-Specific Services",
-    text: "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
+    text: (
+      <>
+        Not all engagement is equal. Our panel offers country-specific services across{" "}
+        <CountUp target={20} suffix="+" /> countries, including the USA, UK, India,
+        Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that
+        actually matters to your campaign.
+      </>
+    ),
     icon: `${DIR}/globe.png`,
     w: 80,
     h: 90,
@@ -109,7 +173,7 @@ export default function Advantages() {
           {ADVANTAGES.map((item, i) => {
             const middle = i % 3 === 1;
             return (
-              <Reveal key={item.title} delay={(i % 3) * 80} className="h-full">
+              <Reveal key={item.id} delay={(i % 3) * 80} className="h-full">
                 <article
                   className={cn(
                     "flex h-full min-h-[370px] flex-col items-start gap-8 rounded-[20px] border p-8",

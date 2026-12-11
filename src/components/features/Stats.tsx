@@ -1,15 +1,16 @@
 import Image from "next/image";
 import Button, { ArrowUpRight } from "@/components/ui/button";
 import Reveal from "@/components/common/Reveal";
+import CountUp from "@/components/common/CountUp";
 
 /* Figma "Counter" (1:9610). Icon box size + inset of the vector inside it. */
 const STATS = [
-  { label: "Total Active Users", value: "13,485", icon: "active-users", w: 62, inset: "9.37% 4.22% 19.89% 2.87%" },
-  { label: "Total Services", value: "4,298", icon: "services", w: 50, inset: "0" },
-  { label: "Total Users", value: "13,590", icon: "users", w: 50, inset: "9.37% 5.21% 19.89% 5.21%" },
-  { label: "Total Orders", value: "13,90,199", icon: "orders", w: 50, inset: "0 10.72%" },
-  { label: "Total Completed Orders", value: "11,09,869", icon: "completed", w: 50, inset: "4.68% 4.73% 4.68% 4.69%" },
-  { label: "Total Ticket", value: "10,561", icon: "ticket", w: 50, inset: "8.37% 2.08% 8.33% 2.08%" },
+  { label: "Total Active Users", value: 13485, locale: "en-US" as const, icon: "active-users", w: 62, inset: "9.37% 4.22% 19.89% 2.87%" },
+  { label: "Total Services", value: 4298, locale: "en-US" as const, icon: "services", w: 50, inset: "0" },
+  { label: "Total Users", value: 13590, locale: "en-US" as const, icon: "users", w: 50, inset: "9.37% 5.21% 19.89% 5.21%" },
+  { label: "Total Orders", value: 1390199, locale: "en-IN" as const, icon: "orders", w: 50, inset: "0 10.72%" },
+  { label: "Total Completed Orders", value: 1109869, locale: "en-IN" as const, icon: "completed", w: 50, inset: "4.68% 4.73% 4.68% 4.69%" },
+  { label: "Total Ticket", value: 10561, locale: "en-US" as const, icon: "ticket", w: 50, inset: "8.37% 2.08% 8.33% 2.08%" },
 ];
 
 /* Cards alternate between the gradient and its mirror image (orange corner
@@ -27,7 +28,6 @@ export default function Stats() {
         alt=""
         width={2239}
         height={782}
-        loading="eager"
         className="pointer-events-none absolute top-[-54.84px] left-[calc(50%-1120px)] h-[781.84px] w-[2239.21px] max-w-none"
       />
 
@@ -54,7 +54,9 @@ export default function Stats() {
                 </div>
                 <div className="mt-[22px] flex flex-col items-center gap-1 text-center leading-normal whitespace-nowrap">
                   <p className="text-sm font-medium text-[#d2d2d2]">{stat.label}</p>
-                  <p className="text-[28px] font-semibold text-accent">{stat.value}</p>
+                  <p className="text-[28px] font-semibold text-accent">
+                    <CountUp target={stat.value} locale={stat.locale} duration={2600} />
+                  </p>
                 </div>
               </div>
             ))}
