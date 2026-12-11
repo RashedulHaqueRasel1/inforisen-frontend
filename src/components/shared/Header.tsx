@@ -86,7 +86,7 @@ export default function Header() {
               href="#signup"
               className="hidden min-h-6 items-center gap-1.5 text-sm leading-[1.5] font-semibold text-[#f7f2f2] transition-colors hover:text-accent sm:inline-flex"
             >
-              <Image src="/images/header/lock.svg" alt="" width={16} height={16} />
+              <Image src="/images/header/lock.svg" alt="" width={16} height={16} priority />
               Sign Up
             </Link>
 
@@ -109,6 +109,8 @@ export default function Header() {
                   alt=""
                   width={124}
                   height={222}
+                  priority
+                  sizes="62px"
                   className="absolute top-[-136.3%] left-0 h-[346.67%] w-full max-w-none"
                 />
               </span>
@@ -123,6 +125,8 @@ export default function Header() {
                   alt=""
                   width={47}
                   height={47}
+                  priority
+                  sizes="47px"
                   className="absolute top-[-17.12%] left-[-34.25%] max-w-none"
                   style={{ width: "168.5%", height: "168.5%" }}
                 />

@@ -66,7 +66,8 @@ export default function Blogs() {
                 <img
                   src={post.img.src}
                   alt=""
-                  loading="lazy"
+                  loading="eager"
+                  decoding="async"
                   className="absolute max-w-none object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   style={{
                     top: pct(-14, 326),

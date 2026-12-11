@@ -56,7 +56,8 @@ function LogoCard({ logo }: { logo: Logo }) {
       <img
         src={logo.src}
         alt={logo.name}
-        loading="lazy"
+        loading="eager"
+        decoding="async"
         className={cn("relative max-w-[80%] object-contain", logo.rounded && "rounded-lg")}
         style={{ width: logo.w, height: logo.h }}
       />

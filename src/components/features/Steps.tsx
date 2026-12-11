@@ -59,6 +59,7 @@ export default function Steps() {
         alt=""
         width={1400}
         height={1232}
+        loading="eager"
         className="pointer-events-none absolute top-[212px] left-1/2 h-auto w-[1400px] max-w-none -translate-x-1/2"
       />
 
@@ -85,6 +86,7 @@ export default function Steps() {
                   alt=""
                   width={942}
                   height={706}
+                  loading="eager"
                   className="pointer-events-none absolute top-[-1px] left-[calc(50%+156px)] -z-10 h-[706px] w-[942px] max-w-none -translate-x-1/2"
                 />
                 <div className={cn("flex w-full flex-col gap-3", step.textWidth)}>

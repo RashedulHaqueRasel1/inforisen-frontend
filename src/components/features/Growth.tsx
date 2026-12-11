@@ -3,7 +3,7 @@ import Button, { ArrowUpRight } from "@/components/ui/button";
 import Pill from "@/components/ui/pill";
 import Reveal from "@/components/common/Reveal";
 
-/* Decorative stars (Figma 1:9593). x is the offset from the 1920 frame centre. */
+
 const STARS = [
   { src: "/images/common/star-14.svg", x: 36, y: 25, size: 14 },
   { src: "/images/common/star-21.svg", x: -833, y: 328, size: 21 },
@@ -15,7 +15,6 @@ const STARS = [
   { src: "/images/common/star-14.svg", x: 820, y: 106, size: 14 },
 ];
 
-/* Figma "#1 Global Growth Platform™" (1:9580): padding 80 / 260, gap 231. */
 export default function Growth() {
   return (
     <section className="relative overflow-x-clip py-16 lg:py-20">
@@ -26,6 +25,7 @@ export default function Growth() {
           alt=""
           width={Math.round(star.size)}
           height={Math.round(star.size)}
+          loading="eager"
           className="pointer-events-none absolute max-w-none opacity-50"
           style={{
             left: `calc(50% + ${star.x}px)`,

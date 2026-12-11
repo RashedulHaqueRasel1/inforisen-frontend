@@ -27,6 +27,7 @@ export default function Stats() {
         alt=""
         width={2239}
         height={782}
+        loading="eager"
         className="pointer-events-none absolute top-[-54.84px] left-[calc(50%-1120px)] h-[781.84px] w-[2239.21px] max-w-none"
       />
 

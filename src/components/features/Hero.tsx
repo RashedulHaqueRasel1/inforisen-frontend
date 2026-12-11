@@ -24,7 +24,7 @@ const SOCIAL_ICONS = [
 
 function HeroImage() {
   return (
-    <div className="@container relative aspect-[730/754] w-full max-w-[730px] shrink-0 overflow-clip">
+    <div className="@container relative aspect-[730/754] w-full max-w-[460px] -translate-x-[3%] shrink-0 overflow-clip sm:max-w-[540px] lg:max-w-[730px] lg:translate-x-0">
       {/* Orange globe with glow */}
       <Image
         src="/images/hero/globe-glow.svg"
@@ -162,43 +162,60 @@ const HERO_BG_STRIPS = Array.from({ length: 9 }, (_, i) => 258 + i * 165);
 
 export default function Hero() {
   return (
-    <section id="home" className="relative overflow-x-clip pt-12 pb-16 lg:min-h-[960px] lg:pt-6 lg:pb-[96px]">
-      <Image
-        src="/images/hero/hero-bg.svg"
-        alt=""
-        width={1920}
-        height={960}
-        priority
-        className="pointer-events-none absolute -top-20 left-1/2 h-[960px] w-[1920px] max-w-none -translate-x-1/2"
-      />
+    <section id="home" className="relative overflow-x-clip pt-8 pb-12 sm:pt-10 sm:pb-16 lg:min-h-[960px] lg:pt-6 lg:pb-[96px]">
 
-      {/* Vertical fluted glass strips (replaces <foreignObject> backdrop-blur inside hero-bg.svg, which browsers block inside <img>) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-20 left-1/2 h-[960px] w-[1920px] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)]"
+        className="pointer-events-none absolute inset-x-0 -top-20 bottom-0 overflow-hidden"
       >
-        {HERO_BG_STRIPS.map((left) => (
-          <div
-            key={left}
-            className="absolute inset-y-0 w-[84px] border-l border-white/[0.05] bg-gradient-to-b from-white/[0.05] via-[#666666]/[0.04] to-transparent backdrop-blur-[5px]"
-            style={{ left }}
+        <Image
+          src="/images/hero/hero-backdrop.svg"
+          alt=""
+          width={1920}
+          height={960}
+          priority
+          className="absolute top-0 left-1/2 h-[960px] min-h-full w-[1920px] max-w-none -translate-x-1/2 object-cover object-top opacity-80 [mask-image:linear-gradient(to_bottom,black_60%,transparent_98%)] lg:opacity-100 lg:[mask-image:none]"
+        />
+
+
+        <div className="absolute top-[207px] left-1/2 size-[1280px] -translate-x-1/2 rounded-full opacity-70 [mask-image:linear-gradient(to_bottom,rgba(0,0,0,0.5)_0%,black_18%,rgba(0,0,0,0.55)_45%,transparent_64%)]">
+
+          <Image
+            src="/images/hero/hero-world.svg"
+            alt=""
+            width={1280}
+            height={1280}
+            priority
+            unoptimized
+            className="animate-globe-spin size-full max-w-none"
           />
-        ))}
+        </div>
+
+
+        <div className="absolute top-0 left-1/2 h-full w-[1920px] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)] lg:h-[960px]">
+          {HERO_BG_STRIPS.map((left) => (
+            <div
+              key={left}
+              className="absolute inset-y-0 w-[84px] border-l border-white/[0.05] bg-gradient-to-b from-white/[0.05] via-[#666666]/[0.04] to-transparent backdrop-blur-[5px]"
+              style={{ left }}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-10 px-4 sm:px-6 lg:flex-row lg:gap-4 lg:px-8">
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-8 px-4 sm:gap-10 sm:px-6 lg:flex-row lg:gap-4 lg:px-8">
         <div className="animate-hero-enter w-full lg:w-[654px] lg:shrink-0">
-          <div className="flex flex-col gap-12">
-            <div className="flex flex-col gap-4">
-              <div className="flex flex-col items-start gap-2">
+          <div className="flex flex-col items-center gap-7 text-center sm:gap-9 lg:items-start lg:gap-12 lg:text-left">
+            <div className="flex flex-col items-center gap-4 lg:items-start">
+              <div className="flex flex-col items-center gap-2 lg:items-start">
                 <Pill>World&apos;s #1 SMM PANEL</Pill>
-                <h1 className="font-display text-[34px] leading-[1.2] font-normal text-[#f7f2f2] sm:text-[48px]">
+                <h1 className="font-display text-[30px] leading-[1.2] font-normal text-[#f7f2f2] sm:text-[42px] lg:text-[48px]">
                   World&apos;s Best and <br className="hidden sm:block" />
                   <span className="text-accent">Cheapest SMM Panel </span>
                   Services Provider
                 </h1>
               </div>
-              <div className="flex max-w-[577px] flex-col gap-2 text-base leading-[1.6] font-medium text-[#d2d2d2]">
+              <div className="flex max-w-[577px] flex-col gap-2 text-sm leading-[1.6] font-medium text-[#d2d2d2] sm:text-base">
                 <p>
                   4,562+ services across 12 platforms. 2.4M+ orders delivered.
                   Starting at $0.01/1K. Orders begin in 1 minute.
@@ -206,12 +223,12 @@ export default function Hero() {
                 <p>Special Offer: Deposit $100 and get a 5% Bonus instantly.</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-3">
-              <Button className="w-[206px]">
+            <div className="flex w-full max-w-[360px] flex-col gap-3 sm:w-auto sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start">
+              <Button className="h-12 w-full sm:h-14 sm:w-[206px]">
                 <LockIcon />
                 Sign In
               </Button>
-              <Button variant="outline" className="w-[200px]">
+              <Button variant="outline" className="h-12 w-full sm:h-14 sm:w-[200px]">
                 Create An Account
               </Button>
             </div>

@@ -23,12 +23,12 @@ export default function Reveal({ children, className, delay = 0 }: RevealProps) 
     if (!el) return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
           setVisible(true);
           observer.disconnect();
         }
       },
-      { threshold: 0.1 },
+      { threshold: 0.01, rootMargin: "0px 0px 140px 0px" },
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -37,7 +37,7 @@ export default function Reveal({ children, className, delay = 0 }: RevealProps) 
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
+      style={{ transitionDelay: `${Math.round(delay * 0.6)}ms` }}
       className={cn("reveal", visible && "reveal-visible", className)}
     >
       {children}
