@@ -1,75 +1,111 @@
 # Inforisen — SMM Panel Landing Page
 
-Pixel-perfect recreation of the Inforisen SMM Panel landing page, built from the
-Figma design file as the **Frontend Developer Intern task** for Inforisen.
+A responsive, modern recreation of the **Inforisen SMM Panel** landing page built from Figma as a **Frontend Developer** project using Next.js 15, React 19, TypeScript, and Tailwind CSS v4.
 
-> **Status: built.** All 15 sections are implemented from the Figma design
-> (desktop-first, then responsive), with interactive platform tabs, both
-> accordions and the testimonial carousel working. Design-token values are
-> still approximate (observed visually); exact hex codes and font families
-> from Figma Dev Mode / Inspect will replace them when available.
+**Live Demo:** [https://inforisen-frontend-task-chi.vercel.app/](https://inforisen-frontend-task-chi.vercel.app/)
 
-## Stack
+---
 
-- **Next.js 15** (App Router) + **React 19**
-- **TypeScript** (strict)
-- **Tailwind CSS v4** (via `@tailwindcss/postcss`)
+## Highlights
 
-## Getting started
+- **Full Figma-to-Code Implementation:** All landing page sections built with dark-mode glassmorphism aesthetics, orange gradient accents (`#FF8A3D` → `#FE6511`), and responsive layouts across mobile, tablet, and desktop viewports.
+- **Interactive UI Components:**
+  - Responsive mobile drawer navbar with backdrop blur overlay
+  - Animated hero visual with rotating dot-matrix globe and fluted light strips
+  - Animated `CountUp` metrics and lightweight scroll-triggered `Reveal` transitions
+  - Interactive platform tabs (`Facebook`, `Instagram`, `YouTube`, `TikTok`, etc.) in Services
+  - Smooth physical card-swap carousels with touch swipe and active arrow controls (`CardCarousel` & `SliderControls`)
+  - Expandable accordions for onboarding steps and FAQs
+- **Strict Type Safety & Accessibility:** Semantic landmarks, keyboard/ARIA attributes (`aria-pressed`, `aria-label`, `aria-roledescription`), `motion-reduce` support, and strict TypeScript checking.
+
+---
+
+## Tech Stack
+
+| Category   | Technology                                                                     |
+| ---------- | ------------------------------------------------------------------------------ |
+| Framework  | [Next.js 15](https://nextjs.org/) (`^15.1.0`, App Router)                      |
+| Library    | [React 19](https://react.dev/) (`^19.0.0`)                                     |
+| Language   | [TypeScript](https://www.typescriptlang.org/) (`^5.7.0`, strict mode)          |
+| Styling    | [Tailwind CSS v4](https://tailwindcss.com/) (`^4.0.0`, `@tailwindcss/postcss`) |
+| Typography | `next/font/google` — **Geist**, **Geist Mono**, **Poetsen One**, **Inter**     |
+| Linting    | ESLint (`^9.0.0`, `eslint-config-next`)                                        |
+| Deployment | [Vercel](https://vercel.com/)                                                  |
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- **Node.js** 18.18+ (or 20+)
+- **npm**
+
+### Local Setup
 
 ```bash
+# Clone the repository
+git clone https://github.com/RashedulHaqueRasel1/inforisen-frontend.git
+cd inforisen-frontend
+
+# Install dependencies
 npm install
+
+# Start the development server
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in the browser.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-Other scripts:
+### Available Scripts
 
 ```bash
-npm run build   # production build
-npm run start   # serve the production build
-npm run lint    # run ESLint
+npm run dev          # Start local development server
+npm run build        # Create production build
+npm run start        # Run production server locally
+npm run lint         # Run ESLint checks
+npx tsc --noEmit     # Run TypeScript type checking
 ```
 
-## Folder structure
+---
 
-```
+## Project Structure
+
+```text
 src/
-  app/                  # App Router — layout, page, globals.css, not-found
-  components/
-    ui/                 # Reusable primitives (Button, SectionHeading, Container)
-    features/           # One component per landing-page section
-    shared/             # Header, Footer
-    common/             # Shared helpers used across features
-  hooks/                # Custom React hooks
-  lib/                  # Utilities (cn() class-name helper)
+├── app/
+│   ├── globals.css          # Theme variables, custom animations & Tailwind v4 @theme tokens
+│   ├── layout.tsx           # Root metadata & Google Fonts setup
+│   ├── not-found.tsx        # Custom 404 page
+│   └── page.tsx             # Landing page composition
+├── components/
+│   ├── common/              # Shared interactive wrappers (CardCarousel, CountUp, Reveal)
+│   ├── features/            # Landing page sections (Hero, Growth, Stats, Services, etc.)
+│   ├── shared/              # Global chrome (Header, Footer)
+│   └── ui/                  # Reusable UI primitives (Accordion, Button, Container, Pill, SliderControls)
+└── lib/
+    └── utils.ts             # Utility helpers (cn class-name merger)
 ```
 
-## Sections
+---
 
-Header · Hero · #1 Global Growth Platform · Stats · SMM Panel Services · How to Use (5 steps) ·
-Payment Methods · Story · Advantages · Key Features · Who Can Benefit ·
-Affiliate & Child Panel · Why Choose Us · Client Feedback (testimonials) ·
-Countries · FAQ · Blogs · Payments strip · Footer
+## Landing Page Sections
 
-## Design
+`Header` · `Hero` · `Growth (#1 Global Growth Platform)` · `Stats` · `Services` · `Steps (How to Use)` · `Payments` · `Features` · `Story` · `Advantages` · `Benefits` · `Affiliate` · `Reviews (Why Choose Us)` · `Key Features` · `Testimonials` · `Countries` · `FAQ` · `Blogs` · `PaymentStrip` · `Footer`
 
-- Dark theme (near-black background), vivid orange gradient accent.
-- Design tokens live in `src/app/globals.css` as CSS variables — **exact
-  values read from the Figma Properties panel (09 Dec 2026)**: page
-  background #000000, Primary-Black #231F20, accent orange #FF8A3D,
-  button gradient #FF8A3D → #FE6511, border gradient #FDF5A6 → #FF8A3D,
-  body text #D2D2D2, Dark-White #F7F2F2, pill border #8F542E.
-  Fonts (next/font/google): Poetsen One (H1), Geist (body/nav/buttons),
-  Geist Mono (section headings), Inter (logo).
-- Still unknown (Figma Dev Mode is gated): gradient angles and the H1 fill
-  hex — left-to-right gradients and a solid #FF8A3D H1 span are used.
-  Card fill #141414 and general border #262626 were not shown in the
-  Properties panel and remain the only unconfirmed values.
-- Figma file: `inforisen frontend task ( intern)`
+---
+
+## Design Tokens
+
+Design variables are centralized in [`src/app/globals.css`](src/app/globals.css):
+
+- **Background / Surfaces:** `#000000` (`--background`), `#231F20` (`--primary-black`), `#141414` (`--card`)
+- **Accent & Gradients:** `#FF8A3D` (`--accent`), `#FE6511` (`--accent-deep`), `#FFB558` (`--accent-light`), `#FF7700` (`--divider-orange`)
+- **Text & Borders:** `#F7F2F2` (`--foreground`), `#D2D2D2` (`--muted`), `#8F542E` (`--pill-border`), `#262626` (`--border`)
+- **Fonts:** `Poetsen One` (Hero H1), `Geist` (UI & body), `Geist Mono` (Section headings), `Inter` (Brand wordmark)
+
+---
 
 ## Deployment
 
-Deploy on [Vercel](https://vercel.com) — import this repository and deploy
-with the default Next.js settings. No environment variables are required.
+Deployed live on **Vercel** at [https://inforisen-frontend-task-chi.vercel.app/](https://inforisen-frontend-task-chi.vercel.app/).
