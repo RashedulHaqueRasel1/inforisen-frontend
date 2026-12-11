@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: "Blog", href: "#blogs" },
 ];
 
-
+/* Figma node 1:12089 — Header 1920x88, padding 28px / 260px, fill white 4%. */
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [toggleOn, setToggleOn] = useState(true);
@@ -90,6 +90,7 @@ export default function Header() {
               Sign Up
             </Link>
 
+            {/* Toggle 62x32: textured track + sun knob (Figma 1:12123) */}
             <button
               type="button"
               onClick={() => setToggleOn((v) => !v)}
@@ -173,7 +174,7 @@ export default function Header() {
           menuOpen ? "pointer-events-auto visible" : "pointer-events-none invisible",
         )}
       >
-
+        {/* Dark blurred backdrop */}
         <div
           onClick={() => setMenuOpen(false)}
           className={cn(
@@ -182,7 +183,7 @@ export default function Header() {
           )}
         />
 
-
+        {/* Slide-in sidebar */}
         <aside
           className={cn(
             "relative ml-auto flex h-full w-[min(300px,82vw)] flex-col border-l border-white/10 bg-[#0a0a0a]/95 backdrop-blur-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",

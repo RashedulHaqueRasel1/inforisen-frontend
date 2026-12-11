@@ -158,6 +158,8 @@ function HeroImage() {
 }
 
 
+const HERO_BG_STRIPS = Array.from({ length: 9 }, (_, i) => 258 + i * 165);
+
 export default function Hero() {
   return (
     <section id="home" className="relative overflow-x-clip pt-12 pb-16 lg:min-h-[960px] lg:pt-6 lg:pb-[96px]">
@@ -169,6 +171,20 @@ export default function Hero() {
         priority
         className="pointer-events-none absolute -top-20 left-1/2 h-[960px] w-[1920px] max-w-none -translate-x-1/2"
       />
+
+      {/* Vertical fluted glass strips (replaces <foreignObject> backdrop-blur inside hero-bg.svg, which browsers block inside <img>) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-20 left-1/2 h-[960px] w-[1920px] max-w-none -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_45%,transparent_92%)]"
+      >
+        {HERO_BG_STRIPS.map((left) => (
+          <div
+            key={left}
+            className="absolute inset-y-0 w-[84px] border-l border-white/[0.05] bg-gradient-to-b from-white/[0.05] via-[#666666]/[0.04] to-transparent backdrop-blur-[5px]"
+            style={{ left }}
+          />
+        ))}
+      </div>
 
       <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-10 px-4 sm:px-6 lg:flex-row lg:gap-4 lg:px-8">
         <div className="animate-hero-enter w-full lg:w-[654px] lg:shrink-0">
