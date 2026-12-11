@@ -32,14 +32,10 @@ function getObserver(): IntersectionObserver {
 export interface RevealProps {
   children: ReactNode;
   className?: string;
-  /** Stagger delay in ms (for grids). */
+
   delay?: number;
 }
 
-/**
- * Fades + slides content up smoothly using a single shared IntersectionObserver.
- * Respects prefers-reduced-motion (see globals.css).
- */
 export default function Reveal({ children, className, delay = 0 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);

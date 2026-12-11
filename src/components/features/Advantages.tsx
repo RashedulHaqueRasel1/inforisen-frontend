@@ -7,7 +7,6 @@ import { cn } from "@/lib/utils";
 
 const DIR = "/images/power";
 
-/* Icon size inside the 80px tile, per Figma. */
 const ADVANTAGES: Array<{
   id: string;
   title: ReactNode;

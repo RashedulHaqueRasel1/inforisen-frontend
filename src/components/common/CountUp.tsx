@@ -10,7 +10,6 @@ export interface CountUpProps {
   prefix?: string;
   suffix?: string;
   duration?: number;
-  /** Start counting immediately on mount (for above-the-fold Hero numbers). */
   immediate?: boolean;
   className?: string;
 }
@@ -29,10 +28,7 @@ function formatValue(
   return `${prefix}${formatted}${suffix}`;
 }
 
-/**
- * Smoothly counts from 0 up to `target` at a calm pace as soon as the element
- * approaches the viewport (or immediately for Hero metrics). Respects reduced motion.
- */
+
 export default function CountUp({
   target,
   decimals = 0,

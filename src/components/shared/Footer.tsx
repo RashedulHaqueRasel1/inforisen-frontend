@@ -139,17 +139,22 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Outlined wordmark (1094.92x190.84) with six 40px glass stripes starting 124px down. */}
-      <div aria-hidden="true" className="relative h-[364px] w-[1920px] shrink-0 max-lg:h-[calc(364px*0.5)] max-lg:w-[960px]">
-        <div className="absolute top-0 left-0 h-[364px] w-[1920px] max-lg:origin-top-left max-lg:scale-50">
+      {/* Outlined wordmark (1094.92x190.84) with six 40px frosted glass stripes starting 124px down. */}
+      <div
+        aria-hidden="true"
+        className="relative h-[calc(364px*0.32)] w-[calc(1920px*0.32)] shrink-0 sm:h-[calc(364px*0.5)] sm:w-[960px] lg:h-[364px] lg:w-[1920px]"
+      >
+        <div className="absolute top-0 left-0 h-[364px] w-[1920px] origin-top-left scale-[0.32] sm:scale-50 lg:scale-100">
           <span className="absolute top-0 left-[413px] block h-[190.84px] w-[1094.921px]">
             <img src={`${DIR}/wordmark.svg`} alt="" className="absolute top-[-4.19%] left-[-0.73%] h-[108.38%] w-[101.46%] max-w-none" />
           </span>
           <div className="pointer-events-none absolute top-[124px] left-0 flex w-full flex-col">
             {Array.from({ length: 6 }, (_, i) => (
-              <div key={i} className="relative h-10 w-full">
-                <div className="absolute inset-0 bg-white/[0.04] mix-blend-overlay" />
-                <div className="absolute inset-0 shadow-[inset_0_4px_4px_0_rgba(255,255,255,0.16)]" />
+              <div
+                key={i}
+                className="relative h-10 w-full border-t border-white/[0.07] bg-gradient-to-b from-white/[0.025] via-transparent to-black/10 shadow-[inset_0_3px_4px_0_rgba(255,255,255,0.08)] backdrop-blur-[2.5px]"
+              >
+                <div className="absolute inset-0 bg-white/[0.02] mix-blend-overlay" />
               </div>
             ))}
           </div>
