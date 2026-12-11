@@ -6,8 +6,7 @@ import Reveal from "@/components/common/Reveal";
 import CountUp from "@/components/common/CountUp";
 import { cn } from "@/lib/utils";
 
-/* Figma "How to Use Our SMM Panel" (1:9800). Step 5 reuses the "IV" badge
- * exactly as it appears in the Figma file. */
+
 const STEPS: Array<{
   badge: string;
   badgeTop: string;
@@ -80,7 +79,7 @@ const STEPS: Array<{
 export default function Steps() {
   return (
     <section className="relative mx-auto mt-[150px] flex overflow-x-clip w-full max-w-[1464px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
-      {/* World map backdrop: 1400x1232, 212px from the top */}
+ 
       <Image
         src="/images/steps/world-map.svg"
         alt=""
@@ -117,7 +116,7 @@ export default function Steps() {
                 <div className={cn("flex w-full flex-col gap-3", step.textWidth)}>
                   <h3 className="text-2xl leading-[1.5] font-semibold text-[#f7f2f2]">{step.title}</h3>
                   <p className="text-sm leading-[1.5] font-medium text-[#d2d2d2]">
-                    {/* Hard line breaks as set in the Figma text (desktop only) */}
+                  
                     {step.text.map((line, j) => (
                       <span key={j}>
                         {j > 0 ? (
@@ -148,7 +147,7 @@ export default function Steps() {
                   step.badgeTop,
                 )}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+             
                 <img
                   src={`/images/steps/${step.badge}.svg`}
                   alt=""

@@ -4,13 +4,12 @@ import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
 import CountUp from "@/components/common/CountUp";
 
-/* Orbit visual (Figma 1:10660) is 1400x524. Positions use container-query
- * units (1cqw = 14px at full width) so it scales as one piece. */
+
 const u = (px: number) => `${(px / 14).toFixed(4)}cqw`;
 
 const DIR = "/images/payments";
 
-/* Logo bubbles: 80px circle at (x, y), logo box inside it. */
+
 const LOGOS = [
   { name: "DBL Nexus Pay", x: 659, y: 180, src: `${DIR}/nexus-pay.png`, logo: [674, 195, 50, 50] },
   { name: "UnionPay", x: 659, y: 428, src: `${DIR}/unionpay.svg`, logo: [674, 443, 50, 50] },
@@ -22,7 +21,6 @@ const LOGOS = [
   { name: "Nagad", x: 882, y: 293, src: `${DIR}/nagad.svg`, logo: [892, 313, 60, 40] },
 ];
 
-/* Small white "comet" dots on the rings: box position, box size, rotation. */
 const DOTS = [
   { x: 778.27, y: 201.02, size: 12.734, rotate: 176.38 },
   { x: 386, y: 159, size: 12.734, rotate: 176.38 },
@@ -83,7 +81,7 @@ function Orbit() {
   );
 }
 
-/* Figma "Payment Methods" (1:10636): 1400x843. */
+
 export default function Payments() {
   return (
     <section

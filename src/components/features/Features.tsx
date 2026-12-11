@@ -27,9 +27,7 @@ const FEATURES: CarouselCard[] = [
   },
 ];
 
-/* Figma "Advantages of Using" / Key Features (1:10748): 1920x914, padding 79 / 260.
- * The Figma page repeats this section unchanged as 1:11376, so it takes an id
- * and whether it opens with the 150px section gap. */
+
 export default function Features({ id = "features", spaced = true }: { id?: string; spaced?: boolean }) {
   return (
     <section id={id} className={cn("relative overflow-x-clip py-[79px] lg:min-h-[914px]", spaced && "mt-[150px]")}>

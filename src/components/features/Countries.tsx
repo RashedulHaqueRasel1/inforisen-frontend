@@ -5,7 +5,7 @@ import type { CSSProperties } from "react";
 
 const DIR = "/images/countries";
 
-/* Positions are Figma px inside the 1400px content box (frame x - 260). */
+
 const COUNTRIES = [
   {
     heading: "Best SMM Panel in the USA",
@@ -51,11 +51,9 @@ const FLAGS = [
   { src: `${DIR}/england.webp`, alt: "England flag" },
 ];
 
-/* Figma radial glow (1:11585): orange in the top-left and bottom-right corners. */
+
 const BG = `url("data:image/svg+xml;utf8,<svg viewBox='0 0 1920 1515' xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none'><rect x='0' y='0' height='100%' width='100%' fill='url(%23grad)' opacity='1'/><defs><radialGradient id='grad' gradientUnits='userSpaceOnUse' cx='0' cy='0' r='10' gradientTransform='matrix(-192.7 -150.22 190.17 -407.22 1927 1502.2)'><stop stop-color='rgba(255,138,61,0.3)' offset='0'/><stop stop-color='rgba(128,69,31,0.15)' offset='0.25'/><stop stop-color='rgba(0,0,0,0)' offset='0.5'/><stop stop-color='rgba(128,69,31,0.15)' offset='0.75'/><stop stop-color='rgba(255,138,61,0.3)' offset='1'/></radialGradient></defs></svg>")`;
 
-/* Figma "Best SMM Panel Provider By Countries" (1:11584): 1920x1515, cards laid
- * out absolutely around a timeline on desktop; stacked below lg. */
 export default function Countries() {
   return (
     <section id="countries" className="relative mt-[150px] overflow-x-clip py-20 lg:h-[1515px] lg:py-0">

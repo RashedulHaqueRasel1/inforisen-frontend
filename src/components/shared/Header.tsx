@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: "Blog", href: "#blogs" },
 ];
 
-/* Figma node 1:12089 — Header 1920x88, padding 28px / 260px, fill white 4%. */
+
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [toggleOn, setToggleOn] = useState(true);
@@ -90,7 +90,7 @@ export default function Header() {
               Sign Up
             </Link>
 
-            {/* Toggle 62x32: textured track + sun knob (Figma 1:12123) */}
+            
             <button
               type="button"
               onClick={() => setToggleOn((v) => !v)}
@@ -166,7 +166,7 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Simple overlay sidebar (opens over the Hero section without pushing layout down) */}
+
       <div
         id="mobile-sidebar"
         role="dialog"
@@ -178,7 +178,7 @@ export default function Header() {
           menuOpen ? "pointer-events-auto visible" : "pointer-events-none invisible",
         )}
       >
-        {/* Dark blurred backdrop */}
+     
         <div
           onClick={() => setMenuOpen(false)}
           className={cn(

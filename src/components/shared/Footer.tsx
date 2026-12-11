@@ -55,12 +55,11 @@ const COLUMNS = [
   },
 ];
 
-/* Figma "Footer-Dark" (1:12369): 1920x1133, pt 120, gap 120 between the
- * 1400px content and the outlined "Inforisen" wordmark with glass stripes. */
+
 export default function Footer() {
   return (
     <footer id="contact" className="relative mt-[150px] flex flex-col items-center gap-[120px] overflow-hidden bg-black pt-[120px]">
-      {/* eslint-disable @next/next/no-img-element */}
+
       <img
         src={`${DIR}/flare.webp`}
         alt=""
@@ -139,7 +138,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Outlined wordmark (1094.92x190.84) with six 40px frosted glass stripes starting 124px down. */}
+
       <div
         aria-hidden="true"
         className="relative h-[calc(364px*0.32)] w-[calc(1920px*0.32)] shrink-0 sm:h-[calc(364px*0.5)] sm:w-[960px] lg:h-[364px] lg:w-[1920px]"
@@ -160,7 +159,7 @@ export default function Footer() {
           </div>
         </div>
       </div>
-      {/* eslint-enable @next/next/no-img-element */}
+
     </footer>
   );
 }

@@ -135,13 +135,11 @@ const ADVANTAGES: Array<{
   },
 ];
 
-/* Figma "The key Power" (1:10893): 1920x1607, padding 80 / 260. Its content is
- * ~90px taller than the frame and is centred, so it overflows both edges. Outer columns
- * glow orange at the bottom; the middle column glows at the top. */
+
 export default function Advantages() {
   return (
     <section className="relative overflow-x-clip py-20 lg:flex lg:h-[1607px] lg:items-center lg:py-0">
-      {/* eslint-disable @next/next/no-img-element */}
+
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[1920px] -translate-x-1/2">
         <img src={`${DIR}/bg-1.svg`} alt="" className="absolute top-[-200.06px] left-[-200px] h-[1870px] w-[2320px] max-w-none" />
         <img src={`${DIR}/bg-2.svg`} alt="" className="absolute top-[326.89px] left-[143.71px] h-[683.18px] w-[1632.85px] max-w-none mix-blend-lighten" />
@@ -181,11 +179,11 @@ export default function Advantages() {
                       : "border-accent bg-gradient-to-b from-[#010101] from-[20.025%] to-accent to-[293.36%]",
                   )}
                 >
-                  <span className="flex size-20 shrink-0 items-center justify-center rounded-xl border border-accent bg-white/[0.04]">
+                  <span className="relative flex size-20 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-gradient-to-br from-white/[0.10] via-white/[0.04] to-transparent shadow-[inset_12px_10px_14px_rgba(255,255,255,0.12),inset_0_-6px_14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.24),0_8px_20px_rgba(0,0,0,0.35)] backdrop-blur-md">
                     <img
                       src={item.icon}
                       alt=""
-                      className="max-w-none object-cover"
+                      className="relative max-w-none object-cover"
                       style={{ width: item.w, height: item.h }}
                     />
                   </span>
@@ -198,7 +196,6 @@ export default function Advantages() {
             );
           })}
         </div>
-        {/* eslint-enable @next/next/no-img-element */}
 
         <Button size="lg">
           Buy Now

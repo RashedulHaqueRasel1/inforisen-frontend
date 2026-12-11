@@ -8,7 +8,6 @@ interface Logo {
   w: number;
   h: number;
   rounded?: boolean;
-  /** Card uses the full-strength "flash" glow instead of the 50% one. */
   bright?: boolean;
 }
 
@@ -34,7 +33,7 @@ const L = {
   meghna: { name: "MeghnaPay", src: `${DIR}/meghna.webp`, w: 80, h: 80 },
 } satisfies Record<string, Logo>;
 
-/* Figma "Payments" (1:11779): Pay Station (1:11780) and EPS (1:11940). */
+
 const PAY_STATION: Logo[][] = [
   [L.visa, L.mastercard, L.amex, L.unionpay, L.bkash, L.nagad, L.rocket, L.upay],
   [L.ok, L.tap, L.islamic, L.cellfin, L.mtb, L.citytouch, L.dmoney, { ...L.mcash, bright: true }],
@@ -86,10 +85,7 @@ function LogoGrid({ rows, cols }: { rows: Logo[][]; cols: 7 | 8 }) {
   );
 }
 
-/**
- * Accepted payment gateways. Each panel has a 2px orange frame; its label
- * (a black tab) sits on the top border, as in Figma.
- */
+
 export default function PaymentStrip() {
   return (
     <section
@@ -105,7 +101,7 @@ export default function PaymentStrip() {
           <p className="absolute top-[18px] left-5 -translate-y-1/2 text-base leading-[1.5] font-bold text-[#f7f2f2]">
             Verified by
           </p>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
+   
           <img
             src={`${DIR}/paystation.webp`}
             alt="Pay Station"
@@ -116,7 +112,7 @@ export default function PaymentStrip() {
 
       <div className="relative rounded-[20px] border-2 border-accent bg-black p-5 pt-16 sm:p-10 lg:h-[320px]">
         <LogoGrid rows={EPS} cols={7} />
-        {/* Label tabs: "Pay With" (210x75, top -45) and the EPS logo (200x108, top -78). */}
+ 
         <div className="absolute top-[-78px] left-4 flex origin-top-left items-start max-sm:scale-[0.7] sm:left-[120px]">
           <div className="relative mt-[33px] h-[75px] w-[210px] rounded-2xl bg-black">
             <p className="absolute top-[37px] left-[18px] -translate-y-1/2 text-[40px] leading-[1.5] font-bold whitespace-nowrap text-[#0d6b4f]">
@@ -124,7 +120,7 @@ export default function PaymentStrip() {
             </p>
           </div>
           <div className="flex h-[108px] w-[200px] items-center justify-center rounded-2xl bg-black">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
+
             <img src={`${DIR}/eps.webp`} alt="EPS" className="h-[108px] w-[178px] max-w-none" />
           </div>
         </div>

@@ -13,8 +13,7 @@ const QUOTE =
 const EMILY = { name: "Emily", role: "Social Media Influencer" };
 const ZIN = { name: "Zin Min Khant", role: "Business Owner" };
 
-/* Figma "Client Feedback" (1:11445) shows four cards, all with the same quote,
- * over a six-step progress bar; the six slides cycle those people. */
+
 const TESTIMONIALS = [
   { ...ZIN, avatar: `${DIR}/avatar-3.webp` },
   { ...EMILY, avatar: `${DIR}/avatar-1.webp` },
@@ -24,9 +23,8 @@ const TESTIMONIALS = [
   { ...EMILY, avatar: `${DIR}/avatar-2.webp` },
 ];
 const TOTAL = TESTIMONIALS.length;
-/** Figma's frame shows the third step active. */
+
 const START = 2;
-/** Figma spaces the steps 240px apart on the 1400px bar (the last one is shorter). */
 const STEP = (240 / 1400) * 100;
 const mod = (n: number) => ((n % TOTAL) + TOTAL) % TOTAL;
 
@@ -36,7 +34,7 @@ function Card({ item }: { item: (typeof TESTIMONIALS)[number] }) {
       <div className="flex h-[280px] flex-col">
         <div className="relative flex h-[257px] flex-col gap-6 overflow-hidden rounded-[20px] border border-[#fdf5a6] px-6 py-10 sm:px-10 sm:py-12">
           <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a] from-[29.71%] to-[rgba(26,26,26,0)] to-[75.895%]" />
-          {/* eslint-disable @next/next/no-img-element */}
+       
           <img src="/images/reviews/card-noise.png" alt="" className="absolute inset-0 size-full object-cover opacity-20 mix-blend-overlay" />
           <div role="img" aria-label="5 out of 5 stars" className="relative flex w-fit gap-1 rounded-lg bg-[#1a1a1a] px-2.5 py-2">
             {Array.from({ length: 5 }, (_, i) => (
@@ -53,7 +51,7 @@ function Card({ item }: { item: (typeof TESTIMONIALS)[number] }) {
           alt=""
           className="size-[70px] shrink-0 rounded-full border-2 border-accent object-cover"
         />
-        {/* eslint-enable @next/next/no-img-element */}
+   
         <div className="flex flex-col gap-2">
           <p className="text-base leading-[1.5] font-semibold text-accent">{item.name}</p>
           <p className="text-sm leading-[1.5] text-[#d2d2d2]">{item.role}</p>
@@ -63,11 +61,7 @@ function Card({ item }: { item: (typeof TESTIMONIALS)[number] }) {
   );
 }
 
-/**
- * Carousel: two active 510px cards centred, with faded neighbours cut off at
- * the screen edges (one active card below lg). Cards are keyed by an unbounded
- * position so moving forward always slides left, including the wrap-around.
- */
+
 export default function Testimonials() {
   const [pos, setPos] = useState(START);
   const [paused, setPaused] = useState(false);
@@ -130,7 +124,7 @@ export default function Testimonials() {
         })}
       </div>
 
-      {/* Figma "Progress bar": 1400x24, six steps with a tick between each. */}
+
       <div className="w-full max-w-[1464px] px-4 sm:px-6 lg:px-8">
         <div className="relative h-6 w-full">
           <div className="absolute inset-x-0 top-[7px] h-2.5 rounded-[5px] bg-[#8c8c8c]/25" />

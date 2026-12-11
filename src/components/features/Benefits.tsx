@@ -3,7 +3,7 @@ import Button, { ArrowUpRight } from "@/components/ui/button";
 import Accordion from "@/components/ui/accordion";
 import Reveal from "@/components/common/Reveal";
 
-/* Only the first answer is written in Figma; the rest are collapsed there. */
+
 const GROUPS = [
   {
     title: "Digital Marketing Agencies",
@@ -37,12 +37,11 @@ const GROUPS = [
   },
 ];
 
-/* Figma "Social Media Marketing" / Who can benefit (1:11131): 1920x932,
- * content centred vertically, 520px text column + 685px accordion. */
+
 export default function Benefits() {
   return (
     <section className="relative flex items-center overflow-x-clip py-16 lg:min-h-[932px] lg:py-0">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
+    
       <img
         src="/images/benefits/waves.svg"
         alt=""

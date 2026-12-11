@@ -3,7 +3,7 @@ import Button, { ArrowUpRight } from "@/components/ui/button";
 import Reveal from "@/components/common/Reveal";
 import CountUp from "@/components/common/CountUp";
 
-/* Figma "Counter" (1:9610). Icon box size + inset of the vector inside it. */
+
 const STATS = [
   { label: "Total Active Users", value: 13485, locale: "en-US" as const, icon: "active-users", w: 62, inset: "9.37% 4.22% 19.89% 2.87%" },
   { label: "Total Services", value: 4298, locale: "en-US" as const, icon: "services", w: 50, inset: "0" },
@@ -13,8 +13,7 @@ const STATS = [
   { label: "Total Ticket", value: 10561, locale: "en-US" as const, icon: "ticket", w: 50, inset: "8.37% 2.08% 8.33% 2.08%" },
 ];
 
-/* Cards alternate between the gradient and its mirror image (orange corner
- * bottom-right, then bottom-left). */
+
 const CARD_GRADIENT =
   "linear-gradient(126.66deg, #231f20 18.8%, #1c1717 73.04%, #ff7700 125.63%)";
 const CARD_GRADIENT_MIRRORED =
@@ -44,7 +43,7 @@ export default function Stats() {
               >
                 <div className="relative h-[50px] shrink-0" style={{ width: stat.w }}>
                   <div className="absolute" style={{ inset: stat.inset }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                   
                     <img
                       src={`/images/stats/${stat.icon}.svg`}
                       alt=""

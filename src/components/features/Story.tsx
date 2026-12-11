@@ -3,11 +3,11 @@ import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
 import CountUp from "@/components/common/CountUp";
 
-/* Figma "SMM Panel Services Provider" (1:10817): 1920x705, padding 62 / 260, gap 241. */
+
 export default function Story() {
   return (
     <section id="story" className="relative overflow-clip bg-black py-[62px] lg:min-h-[705px]">
-      {/* eslint-disable @next/next/no-img-element */}
+    
       <img
         src="/images/story/bg.svg"
         alt=""
@@ -62,7 +62,7 @@ export default function Story() {
             />
           </div>
         </Reveal>
-        {/* eslint-enable @next/next/no-img-element */}
+    
       </div>
     </section>
   );

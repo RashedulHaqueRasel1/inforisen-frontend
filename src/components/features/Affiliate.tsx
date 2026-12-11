@@ -2,11 +2,7 @@ import Button, { LockIcon } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
 
-/**
- * Light beams behind the section (Figma 1:11218-1:11226). Each beam is a
- * vertical orange fade rotated 25.32deg; `x` is the offset of its bounding box
- * centre from the section centre.
- */
+
 const BEAMS = [
   { x: 702.86, top: -131, boxW: 467.714, boxH: 764.919, w: 150.866, h: 774.823, blur: 40, from: 0.24 },
   { x: 577.84, top: -204, boxW: 405.678, boxH: 783.093, w: 50.199, h: 842.55, blur: 20, from: 0.28 },
@@ -19,12 +15,12 @@ const BEAMS = [
   { x: -584.4, top: -170, boxW: 437.203, boxH: 798.006, w: 85.073, h: 842.55, blur: 40, from: 0.18 },
 ];
 
-/* Figma "Want-to-Earn-Money-with-Affiliate-&-Child-Panel-in-Bangladesh?" (1:11215): 1920x674. */
+
 export default function Affiliate() {
   return (
     <section id="affiliate" className="relative flex items-center overflow-clip bg-black py-16 lg:min-h-[674px] lg:py-0">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
+
         <img
           src="/images/affiliate/bg-vector.svg"
           alt=""
@@ -84,10 +80,10 @@ export default function Affiliate() {
         </Reveal>
 
         <Reveal delay={120} className="w-full max-w-[557px] lg:shrink-0">
-          {/* 557x586 composition, laid out in % so it scales down on small screens. */}
+   
           <div className="@container relative aspect-[557/586] w-full">
             <div className="absolute top-[13.82%] left-[11.85%] h-[71.5%] w-[75.22%] rounded-[7.18cqw] bg-gradient-to-r from-[#d87f16] via-[#ff6b00] via-[50.481%] to-[#82330c] shadow-[0_8px_32px_0_rgba(255,107,0,0.5)]" />
-            {/* eslint-disable @next/next/no-img-element */}
+  
             <img
               src="/images/affiliate/character.webp"
               alt="Smiling woman in an orange suit giving two thumbs up"
@@ -103,7 +99,7 @@ export default function Affiliate() {
               alt=""
               className="absolute top-[4.61%] left-[56.37%] h-[38.05%] w-[40.04%] -scale-x-100 object-cover"
             />
-            {/* eslint-enable @next/next/no-img-element */}
+
           </div>
         </Reveal>
       </div>

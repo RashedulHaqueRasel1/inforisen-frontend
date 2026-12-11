@@ -4,8 +4,6 @@ import Reveal from "@/components/common/Reveal";
 
 const DIR = "/images/blogs";
 
-/* Figma "Our Blogs" (1:11705). Each photo sits in a 446x326, radius-20 frame;
- * `img` is the photo's Figma box relative to that frame. */
 const POSTS = [
   {
     tag: "Smm Panel",
@@ -62,7 +60,7 @@ export default function Blogs() {
           <Reveal key={post.title} delay={i * 80}>
             <article className="group flex flex-col gap-6">
               <div className="relative aspect-[446/326] w-full overflow-hidden rounded-[20px] bg-[#09090b]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
+            
                 <img
                   src={post.img.src}
                   alt=""

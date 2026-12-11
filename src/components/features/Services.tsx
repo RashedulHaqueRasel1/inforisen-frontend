@@ -102,7 +102,7 @@ const ROW_TWO: Platform[] = [
 const PLATFORMS = [...ROW_ONE, ...ROW_TWO];
 const ICON_DIR = "/images/services/icons";
 
-/** 24px platform icon, cropped exactly like the Figma image fills. */
+
 function PlatformIcon({ id }: { id: string }) {
   if (id === "traffic") {
     return (
@@ -144,11 +144,13 @@ function PlatformTab({
   platform,
   active,
   width,
+  className,
   onSelect,
 }: {
   platform: Platform;
   active: boolean;
   width: string;
+  className?: string;
   onSelect: () => void;
 }) {
   return (
@@ -158,7 +160,7 @@ function PlatformTab({
       aria-selected={active}
       aria-controls="service-panel"
       onClick={onSelect}
-      className={width}
+      className={cn("h-12 w-full px-3 text-sm sm:h-14 sm:px-6 sm:text-base", width, className)}
     >
       <PlatformIcon id={platform.id} />
       {platform.name}
@@ -166,8 +168,6 @@ function PlatformTab({
   );
 }
 
-/* Facebook illustration (Figma 1:9772): 580x488, positions in px. On small
- * screens the whole composition is zoomed down as one piece. */
 function Showcase({ platform }: { platform: Platform }) {
   const isFacebook = platform.id === "facebook";
   return (
@@ -179,7 +179,7 @@ function Showcase({ platform }: { platform: Platform }) {
         height={306}
         className="absolute top-[161px] left-[100.82px] h-[306px] w-[440px] max-w-none"
       />
-      {/* Character, lower part clipped to the orange card */}
+
       <div className="absolute top-0 left-[125px] h-[488px] w-[325px] -scale-x-100 [clip-path:inset(161px_0_21px_0)]">
         <Image src="/images/services/character-laptop.png" alt="" fill sizes="325px" className="object-cover" />
       </div>
@@ -258,14 +258,14 @@ function Rocket({ clip = false }: { clip?: boolean }) {
   );
 }
 
-/* Figma "SMM Panel Services" (1:9696): 1920x1205. */
+
 export default function Services() {
   const [activeId, setActiveId] = useState("facebook");
   const active = PLATFORMS.find((p) => p.id === activeId) ?? PLATFORMS[0];
 
   return (
     <section id="services" className="relative mt-[150px] overflow-x-clip">
-      {/* Texture background: 20% luminosity, clipped to 1920x1263 */}
+
       <div
         aria-hidden="true"
         className="pointer-events-none absolute top-0 left-1/2 h-[1263px] w-[1920px] -translate-x-1/2 bg-[url(/images/services/bg-texture.png)] bg-[length:1920px_1263px] opacity-20 mix-blend-luminosity"
@@ -299,25 +299,26 @@ export default function Services() {
 
           <div className="flex w-full flex-col gap-12">
             <Reveal delay={100}>
-              <div className="flex flex-col gap-4" role="tablist" aria-label="Platforms">
-                <div className="flex flex-wrap justify-center gap-3 xl:flex-nowrap xl:justify-between xl:gap-0">
+              <div className="flex flex-col gap-3 sm:gap-4" role="tablist" aria-label="Platforms">
+                <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center xl:flex-nowrap xl:justify-between xl:gap-0">
                   {ROW_ONE.map((p) => (
                     <PlatformTab
                       key={p.id}
                       platform={p}
                       active={p.id === activeId}
-                      width="w-[220px]"
+                      width="sm:w-[220px]"
                       onSelect={() => setActiveId(p.id)}
                     />
                   ))}
                 </div>
-                <div className="flex flex-wrap justify-center gap-3 xl:flex-nowrap xl:justify-between xl:gap-0">
+                <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:justify-center xl:flex-nowrap xl:justify-between xl:gap-0">
                   {ROW_TWO.map((p) => (
                     <PlatformTab
                       key={p.id}
                       platform={p}
                       active={p.id === activeId}
-                      width="w-[186px]"
+                      width="sm:w-[186px]"
+                      className="last:col-span-2 sm:last:col-span-1"
                       onSelect={() => setActiveId(p.id)}
                     />
                   ))}

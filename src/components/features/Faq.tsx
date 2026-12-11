@@ -3,8 +3,7 @@ import Button, { ArrowUpRight } from "@/components/ui/button";
 import Accordion from "@/components/ui/accordion";
 import Reveal from "@/components/common/Reveal";
 
-/* Questions from Figma (1:11667). Only the first answer is written there; the
- * others restate facts given elsewhere on the page. */
+
 const FAQS = [
   {
     title: "What is an SMM panel?",
@@ -43,8 +42,6 @@ const FAQS = [
   },
 ];
 
-/* Figma "FAQ" (1:11641): 1920x889 over a mirrored, 85%-darkened neon photo.
- * Content at top 80: 520px text column, gap 195, 685px accordion. */
 export default function Faq() {
   return (
     <section id="faq" className="relative overflow-clip pt-20 pb-20 lg:min-h-[889px] lg:pb-0">
