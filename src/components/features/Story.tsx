@@ -1,93 +1,67 @@
-import Container from "@/components/ui/container";
+import Button, { LockIcon } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
-import Button from "@/components/ui/button";
 import Reveal from "@/components/common/Reveal";
 
+/* Figma "SMM Panel Services Provider" (1:10817): 1920x705, padding 62 / 260, gap 241. */
 export default function Story() {
   return (
-    <section id="story" className="relative overflow-hidden py-[75px]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 right-0 h-80 w-80 rounded-full bg-accent/5 blur-3xl"
+    <section id="story" className="relative overflow-clip bg-black py-[62px] lg:min-h-[705px]">
+      {/* eslint-disable @next/next/no-img-element */}
+      <img
+        src="/images/story/bg.svg"
+        alt=""
+        className="pointer-events-none absolute top-[-572.03px] left-[calc(50%-1016.95px)] h-[1340.4px] w-[2033.6px] max-w-none"
       />
-      <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div>
-              <SectionHeading
-                align="left"
-                pill="SMM Panel Services Provider"
-                title="The Story Behind Inforisen"
-                description="Inforisen started in 2020 after the founder experienced overpriced panels, frequent scams, slow delivery and poor refunds. Today a team of 10 runs the platform 24/7, delivering 2.4M+ orders across 20+ countries including USA, UK, India, Thailand, Philippines and Nigeria."
-              />
-              <p className="mt-5 max-w-xl leading-relaxed text-muted">
-                We never ask for your password or bank details. Our Trade
-                License is publicly listed, and every transaction runs through
-                verified payment gateways.
-              </p>
-              <div className="mt-8">
-                <Button size="lg">
-                  Sign Up for Free
-                </Button>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Bitcoin visual: concentric circles + squiggle arrows on a grid */}
-          <Reveal delay={150}>
-            <div className="bg-grid relative flex min-h-[380px] items-center justify-center overflow-hidden rounded-[2rem] border border-border bg-card lg:min-h-[460px]">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,122,0,0.12),transparent_60%)]"
-              />
-              {/* Concentric rings */}
-              <div
-                aria-hidden="true"
-                className="absolute h-64 w-64 rounded-full border border-accent/25 sm:h-80 sm:w-80"
-              />
-              <div
-                aria-hidden="true"
-                className="animate-spin-slow absolute h-80 w-80 rounded-full border border-dashed border-accent/20 sm:h-[26rem] sm:w-[26rem]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute h-48 w-48 rounded-full border border-accent/35 sm:h-56 sm:w-56"
-              />
-              {/* Squiggle arrows */}
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 60"
-                className="absolute top-10 left-6 w-28 text-accent/70 sm:w-36"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              >
-                <path d="M4 52 C 40 8, 90 56, 130 16 S 180 10, 196 26" />
-                <path d="M184 14 L198 28 L180 34" />
-              </svg>
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 200 60"
-                className="absolute right-6 bottom-10 w-28 -scale-x-100 text-accent/70 sm:w-36"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-              >
-                <path d="M4 52 C 40 8, 90 56, 130 16 S 180 10, 196 26" />
-                <path d="M184 14 L198 28 L180 34" />
-              </svg>
-              {/* Bitcoin */}
-              <div className="animate-glow relative flex h-32 w-32 items-center justify-center rounded-full bg-gradient-to-br from-accent-light via-accent to-accent-deep shadow-2xl shadow-accent/40 sm:h-40 sm:w-40">
-                <span className="text-6xl font-extrabold text-white sm:text-7xl">
-                  ₿
-                </span>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </Container>
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-12 px-4 sm:px-6 lg:flex-row lg:gap-[241px] lg:px-8">
+        <Reveal className="w-full lg:w-[520px] lg:shrink-0">
+          <div className="flex flex-col items-start gap-8">
+            <SectionHeading
+              align="left"
+              sparkles
+              pill="SMM Panel Services Provider"
+              title={
+                <>
+                  The Story Behind <span className="text-accent">Inforisen</span>
+                </>
+              }
+              descriptionClassName="flex max-w-[520px] flex-col gap-2"
+              description={
+                <>
+                  <p>
+                    Inforisen started in 2020 after our founder experienced overpriced panels,
+                    frequent scams, slow delivery, and poor refunds firsthand. So we built what the
+                    market was missing.
+                  </p>
+                  <p>
+                    Today, a team of 10 runs the platform 24/7, delivering 2.4M+ orders across 20+
+                    countries, including the USA, UK, India, Thailand, Philippines, and Nigeria. We
+                    never ask for your password or bank details. Our Trade License is publicly
+                    listed, and every transaction runs through verified payment gateways.
+                  </p>
+                  <p>
+                    We exist because resellers, creators, and businesses deserve a panel they can
+                    actually trust.
+                  </p>
+                </>
+              }
+            />
+            <Button size="lg">
+              <LockIcon />
+              Sign Up for Free
+            </Button>
+          </div>
+        </Reveal>
+        <Reveal delay={120} className="w-full max-w-[639px] lg:shrink-0">
+          <div className="relative aspect-[639/580] w-full overflow-clip">
+            <img
+              src="/images/story/bitcoin.svg"
+              alt="Bitcoin coin inside glowing orbit rings"
+              className="absolute top-0 left-[calc(50%+9.5px)] h-full w-[93.9%] max-w-none -translate-x-1/2"
+            />
+          </div>
+        </Reveal>
+        {/* eslint-enable @next/next/no-img-element */}
+      </div>
     </section>
   );
 }

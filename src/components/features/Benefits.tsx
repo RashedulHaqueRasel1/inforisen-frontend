@@ -1,14 +1,14 @@
-import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
-import Button from "@/components/ui/button";
+import Button, { ArrowUpRight } from "@/components/ui/button";
 import Accordion from "@/components/ui/accordion";
 import Reveal from "@/components/common/Reveal";
 
+/* Only the first answer is written in Figma; the rest are collapsed there. */
 const GROUPS = [
   {
     title: "Digital Marketing Agencies",
     content:
-      "API access, mass ordering, wholesale pricing and a single dashboard for client work — run every client's growth from one place and keep your margins healthy.",
+      "Running campaigns for multiple clients means bulk orders across different platforms every day. One unreliable SMM panel provider delays everything, and your clients notice. Our panel provides agencies with full API integration, mass ordering, and wholesale pricing, so every client order is processed from a single dashboard without manual entry: more volume, less friction, better margins.",
   },
   {
     title: "E-commerce & Local Businesses",
@@ -37,32 +37,52 @@ const GROUPS = [
   },
 ];
 
+/* Figma "Social Media Marketing" / Who can benefit (1:11131): 1920x932,
+ * content centred vertically, 520px text column + 685px accordion. */
 export default function Benefits() {
   return (
-    <section className="py-[75px]">
-      <Container>
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div>
-              <SectionHeading
-                align="left"
-                pill="Who can benefit"
-                title="Who Can Benefit From Our SMM Services?"
-                description="From solo creators to large agencies, our panel serves anyone who needs faster, more reliable social media growth at a price that makes sense for their budget."
-              />
-              <div className="mt-8">
-                <Button size="lg">
-                  Don&apos;t Wait <span aria-hidden="true">↗</span>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+    <section className="relative flex items-center overflow-x-clip py-16 lg:min-h-[932px] lg:py-0">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/benefits/waves.svg"
+        alt=""
+        className="pointer-events-none absolute top-[0.38px] left-[calc(50%-1496.06px)] h-[1408.5px] w-[2991.55px] max-w-none opacity-[0.12]"
+      />
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-start gap-12 px-4 sm:px-6 lg:flex-row lg:justify-between lg:px-8">
+        <Reveal className="w-full lg:w-[520px] lg:shrink-0">
+          <div className="flex flex-col items-start gap-8">
+            <SectionHeading
+              align="left"
+              sparkles
+              pill="Who can benefit"
+              title={
+                <>
+                  <span className="text-accent">Who Can Benefit</span> From{" "}
+                  <br className="hidden lg:block" />
+                  Our SMM Services?
+                </>
+              }
+              description={
+                <p>
+                  From solo creators to large agencies, our panel serves{" "}
+                  <br className="hidden lg:block" />
+                  anyone who needs faster, more reliable social media{" "}
+                  <br className="hidden lg:block" />
+                  growth at a price that makes sense for their budget.
+                </p>
+              }
+            />
+            <Button size="lg">
+              Don&rsquo;t Wait
+              <ArrowUpRight />
+            </Button>
+          </div>
+        </Reveal>
 
-          <Reveal delay={120}>
-            <Accordion items={GROUPS} defaultOpen={0} />
-          </Reveal>
-        </div>
-      </Container>
+        <Reveal delay={120} className="w-full lg:w-[685px] lg:shrink-0">
+          <Accordion items={GROUPS} defaultOpen={0} />
+        </Reveal>
+      </div>
     </section>
   );
 }

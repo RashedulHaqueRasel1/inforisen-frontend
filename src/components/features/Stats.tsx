@@ -1,53 +1,69 @@
-import Container from "@/components/ui/container";
-import Button from "@/components/ui/button";
+import Image from "next/image";
+import Button, { ArrowUpRight } from "@/components/ui/button";
 import Reveal from "@/components/common/Reveal";
 
-/** Figures exactly as shown in the Figma design. */
+/* Figma "Counter" (1:9610). Icon box size + inset of the vector inside it. */
 const STATS = [
-  { label: "Total Active Users", value: "13,485" },
-  { label: "Total Services", value: "4,298" },
-  { label: "Total Users", value: "13,590" },
-  { label: "Total Orders", value: "13,90,199" },
-  { label: "Total Completed Orders", value: "11,09,869" },
-  { label: "Total Ticket", value: "10,561" },
+  { label: "Total Active Users", value: "13,485", icon: "active-users", w: 62, inset: "9.37% 4.22% 19.89% 2.87%" },
+  { label: "Total Services", value: "4,298", icon: "services", w: 50, inset: "0" },
+  { label: "Total Users", value: "13,590", icon: "users", w: 50, inset: "9.37% 5.21% 19.89% 5.21%" },
+  { label: "Total Orders", value: "13,90,199", icon: "orders", w: 50, inset: "0 10.72%" },
+  { label: "Total Completed Orders", value: "11,09,869", icon: "completed", w: 50, inset: "4.68% 4.73% 4.68% 4.69%" },
+  { label: "Total Ticket", value: "10,561", icon: "ticket", w: 50, inset: "8.37% 2.08% 8.33% 2.08%" },
 ];
+
+/* Cards alternate between the gradient and its mirror image (orange corner
+ * bottom-right, then bottom-left). */
+const CARD_GRADIENT =
+  "linear-gradient(126.66deg, #231f20 18.8%, #1c1717 73.04%, #ff7700 125.63%)";
+const CARD_GRADIENT_MIRRORED =
+  "linear-gradient(233.34deg, #231f20 18.8%, #1c1717 73.04%, #ff7700 125.63%)";
 
 export default function Stats() {
   return (
-    <section className="py-[75px]">
-      <Container>
-        <Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <section className="relative flex flex-col items-center justify-end overflow-x-clip pt-16 pb-5 lg:min-h-[672px]">
+      <Image
+        src="/images/stats/counter-bg.svg"
+        alt=""
+        width={2239}
+        height={782}
+        className="pointer-events-none absolute top-[-54.84px] left-[calc(50%-1120px)] h-[781.84px] w-[2239.21px] max-w-none"
+      />
+
+      <div className="relative mx-auto flex w-full max-w-[1465px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
+        <Reveal className="w-full">
+          <div className="flex flex-wrap justify-center gap-x-[30.66px] gap-y-[31px]">
             {STATS.map((stat, i) => (
               <div
                 key={stat.label}
-                className="group relative overflow-hidden rounded-2xl border border-border bg-card p-6 text-center transition-colors duration-300 hover:border-accent/50 sm:p-8"
+                className="flex h-[186px] w-full flex-col items-center rounded-xl pt-7 shadow-[0_0_0_1px_rgba(143,84,46,0.4),0_0_0_3px_#231f20,0_0_0_4px_rgba(143,84,46,0.8)] sm:w-[327px]"
+                style={{
+                  backgroundImage: (i < 4 ? i % 2 : (i - 4) % 2) === 0 ? CARD_GRADIENT : CARD_GRADIENT_MIRRORED,
+                }}
               >
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-accent to-transparent opacity-70"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute -top-10 left-1/2 h-20 w-40 -translate-x-1/2 rounded-full bg-accent/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
-                />
-                <p className="relative font-mono text-3xl font-bold text-accent sm:text-4xl">
-                  {stat.value}
-                </p>
-                <p className="relative mt-2 text-sm text-muted">{stat.label}</p>
-                <span className="sr-only">Stat {i + 1} of 6</span>
+                <div className="relative h-[50px] shrink-0" style={{ width: stat.w }}>
+                  <div className="absolute" style={{ inset: stat.inset }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/images/stats/${stat.icon}.svg`}
+                      alt=""
+                      className="block size-full max-w-none"
+                    />
+                  </div>
+                </div>
+                <div className="mt-[22px] flex flex-col items-center gap-1 text-center leading-normal whitespace-nowrap">
+                  <p className="text-sm font-medium text-[#d2d2d2]">{stat.label}</p>
+                  <p className="text-[28px] font-semibold text-accent">{stat.value}</p>
+                </div>
               </div>
             ))}
           </div>
         </Reveal>
-        <Reveal delay={120}>
-          <div className="mt-10 flex justify-center">
-            <Button size="lg">
-              Starting Prices <span aria-hidden="true">↗</span>
-            </Button>
-          </div>
-        </Reveal>
-      </Container>
+        <Button className="w-[280px]">
+          Starting Prices
+          <ArrowUpRight />
+        </Button>
+      </div>
     </section>
   );
 }

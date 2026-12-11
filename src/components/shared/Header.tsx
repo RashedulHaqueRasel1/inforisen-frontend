@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import Button from "@/components/ui/button";
+import { LockIcon } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
@@ -14,137 +15,249 @@ const NAV_LINKS = [
   { label: "Blog", href: "#blogs" },
 ];
 
-function LockIcon() {
-  return (
-    <svg
-      className="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
-      <path d="M7 11V7a5 5 0 0 1 10 0v4" />
-    </svg>
-  );
-}
-
-function SunIcon() {
-  return (
-    <svg
-      className="h-4 w-4"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
-    </svg>
-  );
-}
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [sunOn, setSunOn] = useState(true);
+  const [toggleOn, setToggleOn] = useState(true);
+  const [activeHref, setActiveHref] = useState("#home");
+
+  useEffect(() => {
+    const syncHash = () => {
+      if (window.location.hash) setActiveHref(window.location.hash);
+    };
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const prevOverflow = document.body.style.overflowY;
+    document.body.style.overflowY = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    const onResize = () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.body.style.overflowY = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [menuOpen]);
+
+  const handleLinkClick = (href: string) => {
+    setActiveHref(href);
+    setMenuOpen(false);
+  };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-white/[0.04] backdrop-blur">
-      <div className="mx-auto flex h-[88px] w-full max-w-[1400px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link
-          href="#home"
-          className="font-inter text-2xl leading-none font-extrabold text-white"
-        >
-          Inforisen
-        </Link>
-
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="text-sm leading-[1.5] font-normal text-[#f7f2f2] transition-colors hover:text-accent"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="flex items-center gap-2 sm:gap-3">
-          <Button variant="outline" size="sm" className="hidden sm:inline-flex">
-            <LockIcon />
-            Sign Up
-          </Button>
-          {/* Orange pill toggle (theme switch in the design) */}
-          <button
-            type="button"
-            onClick={() => setSunOn((v) => !v)}
-            aria-label={sunOn ? "Switch to dark accent" : "Switch to light accent"}
-            aria-pressed={sunOn}
-            className={cn(
-              "flex h-9 w-14 cursor-pointer items-center rounded-full border px-1 transition-colors",
-              sunOn
-                ? "justify-end border-transparent bg-gradient-to-r from-accent-light to-accent-deep"
-                : "justify-start border-border bg-card",
-            )}
+    <>
+      <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-black/80 backdrop-blur-md lg:border-b-0 lg:bg-white/[0.04] lg:backdrop-blur">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1464px] items-center justify-between px-4 sm:px-6 lg:h-[88px] lg:px-8">
+          <Link
+            href="#home"
+            onClick={() => handleLinkClick("#home")}
+            className="font-inter text-xl leading-normal font-extrabold text-white sm:text-2xl"
           >
-            <span
+            Inforisen
+          </Link>
+
+          <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="text-sm leading-[1.5] font-normal text-[#f7f2f2] transition-colors hover:text-accent"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-3 sm:gap-5">
+            <Link
+              href="#signup"
+              className="hidden min-h-6 items-center gap-1.5 text-sm leading-[1.5] font-semibold text-[#f7f2f2] transition-colors hover:text-accent sm:inline-flex"
+            >
+              <Image src="/images/header/lock.svg" alt="" width={16} height={16} />
+              Sign Up
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setToggleOn((v) => !v)}
+              aria-label="Toggle theme"
+              aria-pressed={toggleOn}
+              className="relative h-8 w-[62px] shrink-0 cursor-pointer overflow-hidden rounded-full bg-[#f7f2f2]"
+            >
+              <span
+                className={cn(
+                  "absolute inset-0 -scale-x-100 overflow-hidden transition-opacity duration-300",
+                  toggleOn ? "opacity-100" : "opacity-0",
+                )}
+              >
+                <Image
+                  src="/images/header/toggle-bg.png"
+                  alt=""
+                  width={124}
+                  height={222}
+                  className="absolute top-[-136.3%] left-0 h-[346.67%] w-full max-w-none"
+                />
+              </span>
+              <span
+                className={cn(
+                  "absolute top-[2px] size-7 transition-[left] duration-300",
+                  toggleOn ? "left-8" : "left-[2px]",
+                )}
+              >
+                <Image
+                  src="/images/header/toggle-sun.png"
+                  alt=""
+                  width={47}
+                  height={47}
+                  className="absolute top-[-17.12%] left-[-34.25%] max-w-none"
+                  style={{ width: "168.5%", height: "168.5%" }}
+                />
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-sidebar"
+              aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
               className={cn(
-                "flex h-7 w-7 items-center justify-center rounded-full transition-colors",
-                sunOn ? "bg-white text-accent" : "bg-border text-muted",
+                "flex size-11 cursor-pointer items-center justify-center rounded-xl border transition-colors lg:hidden",
+                menuOpen
+                  ? "border-accent bg-primary-black text-accent"
+                  : "border-white/15 bg-white/[0.04] text-foreground hover:border-pill-border",
               )}
             >
-              <SunIcon />
-            </span>
-          </button>
-          {/* Mobile menu button */}
-          <button
-            type="button"
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-expanded={menuOpen}
-            aria-label="Toggle navigation menu"
-            className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-border text-foreground lg:hidden"
-          >
-            <span aria-hidden="true" className="text-xl leading-none">
-              {menuOpen ? "✕" : "☰"}
-            </span>
-          </button>
+              <svg
+                className="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                {menuOpen ? (
+                  <path d="M6 6l12 12M18 6L6 18" />
+                ) : (
+                  <path d="M4 7h16M4 12h16M4 17h16" />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Mobile nav panel */}
-      {menuOpen ? (
-        <nav
-          className="border-t border-border bg-background px-4 py-4 lg:hidden"
-          aria-label="Mobile"
+      {/* Simple overlay sidebar (opens over the Hero section without pushing layout down) */}
+      <div
+        id="mobile-sidebar"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        aria-hidden={!menuOpen}
+        className={cn(
+          "fixed inset-0 z-50 lg:hidden",
+          menuOpen ? "pointer-events-auto visible" : "pointer-events-none invisible",
+        )}
+      >
+
+        <div
+          onClick={() => setMenuOpen(false)}
+          className={cn(
+            "absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity duration-300",
+            menuOpen ? "opacity-100" : "opacity-0",
+          )}
+        />
+
+
+        <aside
+          className={cn(
+            "relative ml-auto flex h-full w-[min(300px,82vw)] flex-col border-l border-white/10 bg-[#0a0a0a]/95 backdrop-blur-xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]",
+            menuOpen ? "translate-x-0" : "translate-x-full",
+          )}
         >
-          <ul className="space-y-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.label}>
-                <Link
-                  href={link.href}
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm font-medium text-muted transition-colors hover:bg-card hover:text-foreground"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-            <li className="pt-2">
-              <Button variant="outline" size="sm" className="w-full sm:hidden">
-                <LockIcon />
-                Sign Up
-              </Button>
-            </li>
-          </ul>
-        </nav>
-      ) : null}
-    </header>
+          <div className="flex h-[72px] shrink-0 items-center justify-between border-b border-white/10 px-5">
+            <Link
+              href="#home"
+              onClick={() => handleLinkClick("#home")}
+              className="font-inter text-xl font-extrabold text-white"
+            >
+              Inforisen
+            </Link>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen(false)}
+              aria-label="Close navigation menu"
+              className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-white/15 bg-white/[0.04] text-[#f7f2f2] transition-colors hover:border-pill-border hover:text-accent"
+            >
+              <svg
+                className="size-5"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          </div>
+
+          <nav className="flex-1 overflow-y-auto px-4 py-5" aria-label="Mobile">
+            <ul className="space-y-1.5">
+              {NAV_LINKS.map((link) => {
+                const isActive = activeHref === link.href;
+                return (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      onClick={() => handleLinkClick(link.href)}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        "flex min-h-11 items-center justify-between rounded-xl px-4 text-sm font-medium transition-colors",
+                        isActive
+                          ? "bg-primary-black text-accent"
+                          : "text-[#d2d2d2] hover:bg-white/[0.05] hover:text-[#f7f2f2]",
+                      )}
+                    >
+                      <span>{link.label}</span>
+                      {isActive ? (
+                        <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+
+          <div className="border-t border-white/10 p-5">
+            <Link
+              href="#signup"
+              onClick={() => setMenuOpen(false)}
+              className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-white bg-gradient-to-b from-accent to-accent-deep text-sm font-semibold text-[#f7f2f2] shadow-[inset_0_1px_16px_0_#ffeddb] transition-[filter] hover:brightness-110"
+            >
+              <LockIcon />
+              Sign Up
+            </Link>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 }

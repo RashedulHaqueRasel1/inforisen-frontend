@@ -1,139 +1,147 @@
-import Container from "@/components/ui/container";
+import Button, { ArrowUpRight } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
+import { cn } from "@/lib/utils";
 
-function StarIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-      <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z" />
-    </svg>
-  );
-}
+const DIR = "/images/power";
 
-function GlobeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z" />
-    </svg>
-  );
-}
-
-function RocketIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor" aria-hidden="true">
-      <path d="M12 2c3 2 4.5 5.5 4.5 9l2.5 3-4 .5c-.8 2.3-2 4-3 5-1-1-2.2-2.7-3-5l-4-.5 2.5-3C7.5 7.5 9 4 12 2zm0 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
-    </svg>
-  );
-}
-
-function TagIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M20.6 13.4L11 3.8A2 2 0 0 0 9.6 3.2H4a1 1 0 0 0-1 1v5.6c0 .5.2 1 .6 1.4l9.6 9.6a2 2 0 0 0 2.8 0l4.6-4.6a2 2 0 0 0 0-2.8z" />
-      <circle cx="7.5" cy="7.5" r="1.4" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
-
-function HeadsetIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M4 13a8 8 0 0 1 16 0" />
-      <rect x="2.5" y="13" width="4" height="6" rx="1.5" />
-      <rect x="17.5" y="13" width="4" height="6" rx="1.5" />
-      <path d="M20 19a3 3 0 0 1-3 3h-3" />
-    </svg>
-  );
-}
-
-function RefundIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M3 12a9 9 0 1 0 3-6.7" />
-      <path d="M3 4v5h5" />
-      <path d="M12 8v4l3 2" />
-    </svg>
-  );
-}
-
-function MapPinIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z" />
-      <circle cx="12" cy="10" r="2.6" />
-    </svg>
-  );
-}
-
+/* Icon size inside the 80px tile, per Figma. */
 const ADVANTAGES = [
   {
-    icon: <StarIcon />,
     title: "High-Quality Engagements",
-    text: "Real-looking engagement, with drop rates below 5%.",
+    text: "Every service on our panel delivers real-looking engagement backed by both real accounts and bot-based sources, whichever fits your goal. Drop rates stay below 5% across most services, meaning the numbers you order hold after delivery. Whether you need volume at speed or quality that lasts, both options are available on the same panel.",
+    icon: `${DIR}/star.svg`,
+    w: 36,
+    h: 36,
   },
   {
-    icon: <GlobeIcon />,
     title: "Wide Range of Services",
-    text: "Facebook, Instagram, TikTok, YouTube, Telegram, Spotify and more.",
+    text: "From Instagram and TikTok to LinkedIn, Spotify, Discord, Threads, and even website traffic, our SMM panel covers every major platform in one place. No need to juggle multiple providers for different campaigns.",
+    icon: `${DIR}/wide-range.svg`,
+    w: 36,
+    h: 36,
   },
   {
-    icon: <RocketIcon />,
     title: "User-Friendly Dashboard",
-    text: "Track orders in real time, reorder in a few clicks, order in under a minute.",
+    text: "Everything runs from one dashboard: add funds, place orders, track deliveries, check refunds, raise support tickets, and stay updated on announcements, all from desktop or mobile. No complicated navigation, no switching between pages. First-time users find their way around without any guidance",
+    icon: `${DIR}/dashboard.svg`,
+    w: 36,
+    h: 36,
   },
   {
-    icon: <TagIcon />,
-    title: "Cost-Effective SMM Service",
-    text: "Starting at $0.01.",
+    title: "Cost-Effective SMM Services  (From $0.01)",
+    text: "You do not need a big budget to grow on social media. Every service on our panel starts at just $0.01, with a minimum order of 100 units, so you can test any service without overspending. Regular buyers get exclusive discounts, and bulk orders run at wholesale rates, meaning the more you order, the more you save.",
+    icon: `${DIR}/cost-effective.png`,
+    w: 60,
+    h: 60,
   },
   {
-    icon: <HeadsetIcon />,
-    title: "24/7 Support",
-    text: "Average response under 5 minutes. Support in English, Bangla, Hindi and Urdu via Telegram and Facebook.",
+    title: "10+ methods Payment Systems",
+    text: "Pay your way with Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, CellFin, MTB, Dmoney, MCash, and more. Whether you are paying from Bangladesh or anywhere internationally, a familiar option is always available. Every deposit is instant and fee-free, verified through Pay Station and EPS gateways.",
+    icon: `${DIR}/payment-phone.png`,
+    w: 73,
+    h: 80,
   },
   {
-    icon: <RefundIcon />,
+    title: "Orders start in 1 minute",
+    text: "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, so you always know what to expect before ordering. No guessing, no waiting around for updates, just place your order and watch it run live from your dashboard.",
+    icon: `${DIR}/power-button.png`,
+    w: 60,
+    h: 60,
+  },
+  {
+    title: "Avg response under 5 minutes (24/7 Support)",
+    text: "Our support team is available around the clock across Telegram and Facebook. Reach us on Telegram, and most responses come back instantly maximum wait time is 5 minutes. Whether you are troubleshooting an order at midnight or managing a campaign over the weekend, someone is always ready. Support is available in English, Bangla, Hindi, and Urdu.",
+    icon: `${DIR}/telephone.png`,
+    w: 50,
+    h: 50,
+  },
+  {
     title: "Refund Opportunity",
-    text: "Failed or partial orders refunded, credited within 12 hours. Every service qualifies.",
+    text: "Every order on our panel is covered. If your order fails, delivers partially, or runs into a payment issue, you are eligible for a refund, no exceptions. Submit your request directly from the dashboard or contact our support team, and the amount gets credited to your panel balance within 12 hours. Every service qualifies, no fine print.",
+    icon: `${DIR}/refund.png`,
+    w: 70,
+    h: 70,
   },
   {
-    icon: <MapPinIcon />,
     title: "Country-Specific Services",
-    text: "20+ countries: USA, UK, India, Brazil, Arab and more.",
+    text: "Not all engagement is equal. Our panel offers country-specific services across 20+ countries, including the USA, UK, India, Brazil, the Arab, and more. So, your followers, likes, and views come from the audience that actually matters to your campaign.",
+    icon: `${DIR}/globe.png`,
+    w: 80,
+    h: 90,
   },
 ];
 
+/* Figma "The key Power" (1:10893): 1920x1607, padding 80 / 260. Its content is
+ * ~90px taller than the frame and is centred, so it overflows both edges. Outer columns
+ * glow orange at the bottom; the middle column glows at the top. */
 export default function Advantages() {
   return (
-    <section className="py-16 lg:py-24">
-      <Container>
-        <Reveal>
+    <section className="relative overflow-x-clip py-20 lg:flex lg:h-[1607px] lg:items-center lg:py-0">
+      {/* eslint-disable @next/next/no-img-element */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[1920px] -translate-x-1/2">
+        <img src={`${DIR}/bg-1.svg`} alt="" className="absolute top-[-200.06px] left-[-200px] h-[1870px] w-[2320px] max-w-none" />
+        <img src={`${DIR}/bg-2.svg`} alt="" className="absolute top-[326.89px] left-[143.71px] h-[683.18px] w-[1632.85px] max-w-none mix-blend-lighten" />
+        <img src={`${DIR}/bg-3.svg`} alt="" className="absolute top-[342.71px] left-[119.56px] h-[651.3px] w-[1706.74px] max-w-none mix-blend-plus-lighter" />
+      </div>
+
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
+        <Reveal className="w-full max-w-[885px]">
           <SectionHeading
-            pill="The Key Power"
-            title="Advantages of Using Our Top SMM Panels Services"
-            description="Every order you place on our premium SMM panel comes backed by quality delivery, competitive pricing, and support that keeps your campaigns running without interruption."
+            sparkles
+            pill="The key Power"
+            title={
+              <>
+                Advantages of Using <span className="text-accent">Our Top SMM Panels Services</span>
+              </>
+            }
+            description={
+              <p>
+                Every order you place on our premium SMM panel comes backed by quality delivery,
+                competitive pricing, and <br className="hidden lg:block" />
+                support that keeps your campaigns running without interruption.
+              </p>
+            }
           />
         </Reveal>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ADVANTAGES.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 3) * 90} className="h-full">
-              <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 sm:p-7">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                  {item.icon}
-                </span>
-                <h3 className="mt-5 text-lg font-semibold text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {item.text}
-                </p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="grid w-full grid-cols-1 gap-x-[31px] gap-y-[30px] md:grid-cols-2 lg:grid-cols-3">
+          {ADVANTAGES.map((item, i) => {
+            const middle = i % 3 === 1;
+            return (
+              <Reveal key={item.title} delay={(i % 3) * 80} className="h-full">
+                <article
+                  className={cn(
+                    "flex h-full min-h-[370px] flex-col items-start gap-8 rounded-[20px] border p-8",
+                    middle
+                      ? "border-primary-black bg-gradient-to-t from-[#010101] from-[79.612%] to-accent to-[191.26%]"
+                      : "border-accent bg-gradient-to-b from-[#010101] from-[20.025%] to-accent to-[293.36%]",
+                  )}
+                >
+                  <span className="flex size-20 shrink-0 items-center justify-center rounded-xl border border-accent bg-white/[0.04]">
+                    <img
+                      src={item.icon}
+                      alt=""
+                      className="max-w-none object-cover"
+                      style={{ width: item.w, height: item.h }}
+                    />
+                  </span>
+                  <div className="flex flex-col gap-2">
+                    <h3 className="text-xl leading-[1.5] font-semibold whitespace-pre-wrap text-accent">{item.title}</h3>
+                    <p className="text-sm leading-[1.5] font-medium text-[#d2d2d2]">{item.text}</p>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
         </div>
-      </Container>
+        {/* eslint-enable @next/next/no-img-element */}
+
+        <Button size="lg">
+          Buy Now
+          <ArrowUpRight />
+        </Button>
+      </div>
     </section>
   );
 }

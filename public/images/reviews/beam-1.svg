@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="128" height="500" viewBox="0 0 128 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1321314675">
+<g id="Rectangle 3" opacity="0.4" filter="url(#filter0_f_0_47)">
+<path d="M20 20H36L36 269.871L31.2925 440L20 269.871L20 20Z" fill="#FF8A3D"/>
+</g>
+<g id="Rectangle 4" opacity="0.32" filter="url(#filter1_f_0_47)">
+<path d="M56 60H72L72 309.871L67.2925 480L56 309.871L56 60Z" fill="url(#paint0_linear_0_47)"/>
+</g>
+<g id="Rectangle 5" opacity="0.4" filter="url(#filter2_f_0_47)">
+<path d="M92 20H108L108 269.871L103.292 440L92 269.871L92 20Z" fill="#FF8A3D"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_47" x="0" y="0" width="56" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_47"/>
+</filter>
+<filter id="filter1_f_0_47" x="36" y="40" width="56" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_47"/>
+</filter>
+<filter id="filter2_f_0_47" x="72" y="0" width="56" height="460" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="10" result="effect1_foregroundBlur_0_47"/>
+</filter>
+<linearGradient id="paint0_linear_0_47" x1="64" y1="60" x2="64" y2="309.871" gradientUnits="userSpaceOnUse">
+<stop stop-color="white"/>
+<stop offset="1" stop-color="#D3D8DF"/>
+</linearGradient>
+</defs>
+</svg>

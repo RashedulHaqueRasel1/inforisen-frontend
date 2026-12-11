@@ -1,89 +1,95 @@
-import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
-import Button from "@/components/ui/button";
+import Button, { ArrowUpRight } from "@/components/ui/button";
 import Accordion from "@/components/ui/accordion";
 import Reveal from "@/components/common/Reveal";
 
+/* Questions from Figma (1:11667). Only the first answer is written there; the
+ * others restate facts given elsewhere on the page. */
 const FAQS = [
   {
-    question: "What is an SMM panel?",
-    answer:
+    title: "What is an SMM panel?",
+    content:
       "An SMM panel is an online platform where you can buy social media services, such as followers, likes, views, comments, and more, for platforms like Instagram, TikTok, YouTube, Facebook, and others. Resellers, agencies, and creators use SMM panels to grow social media presence faster and at a lower cost than traditional marketing.",
   },
   {
-    question: "Is my account safe? Do you need my password?",
-    answer:
+    title: "Is my account safe? Do you need my password?",
+    content:
       "Yes, your account is safe. We never ask for your password or bank details. All you provide is the public link to the post, video or profile you want to grow — your login stays entirely with you.",
   },
   {
-    question: "How fast does delivery start?",
-    answer:
-      "Small orders start within 1 minute of placing them. Larger orders begin shortly after and progress steadily; you can track live delivery status directly from your dashboard.",
+    title: "How fast does delivery start?",
+    content:
+      "Most orders start within 1 minute of placement. Every service page lists its own delivery speed upfront, and you can watch each order run live from your dashboard.",
   },
   {
-    question: "How can I check the status of my order?",
-    answer:
-      "Every order appears in your dashboard with a live status — pending, in progress, partial or completed. You can also reorder in a few clicks from the same screen.",
+    title: "Do you offer refills?",
+    content:
+      "Yes, on services that list refill support. You can request a refill from your dashboard or through the API, and our support team is available 24/7 if you need help.",
   },
   {
-    question: "Do you offer refunds?",
-    answer:
-      "Yes. Failed or partial orders are refunded, credited to your balance within 12 hours. Every service qualifies — just open a support ticket and our team will handle it.",
+    title: "Can I get a refund?",
+    content:
+      "Yes. If an order fails, delivers partially, or runs into a payment issue, you are eligible for a refund. Request it from the dashboard or contact support, and the amount is credited to your panel balance within 12 hours.",
   },
   {
-    question: "Can I resell your services or use your API?",
-    answer:
-      "Absolutely. Our free API lets you connect your own panel, website or store and place automatic orders, and mass ordering supports agencies and resellers. You can also build your own branded child panel.",
+    title: "What is drip feed delivery?",
+    content:
+      "Drip feed spreads a large order over time instead of delivering it all at once, so growth looks natural and avoids sudden spikes. Larger orders use drip feed by default, with no manual setup needed.",
   },
   {
-    question: "Which payment methods do you accept?",
-    answer:
-      "Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB, CityTouch, Dmoney, MCash, DBL Nexus and MeghnaPay. Every transaction is verified through Pay Station and EPS gateways.",
-  },
-  {
-    question: "Which SMM panel is the best in 2025?",
-    answer:
-      "The best panel combines honest pricing, fast delivery, real-looking engagement and support that answers. Inforisen is built on exactly that: services from $0.01, delivery from 1 minute, and 24/7 support across 20+ countries.",
+    title: "What is the minimum order?",
+    content:
+      "The minimum order is 100 units, and every service starts at just $0.01, so you can test any service without overspending.",
   },
 ];
 
+/* Figma "FAQ" (1:11641): 1920x889 over a mirrored, 85%-darkened neon photo.
+ * Content at top 80: 520px text column, gap 195, 685px accordion. */
 export default function Faq() {
   return (
-    <section className="py-[75px]">
-      <Container>
-        <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
-            <div>
-              <SectionHeading
-                align="left"
-                pill="Frequently Asked Question"
-                title={
-                  <>
-                    Most Asked Questions On{" "}
-                    <span className="text-accent">Our SMM Panel</span>
-                  </>
-                }
-                description="See our replies to some of the most asked questions about SMM panels."
-              />
-              <div className="mt-8">
-                <Button size="lg">
-                  Contact Us <span aria-hidden="true">↗</span>
-                </Button>
-              </div>
-            </div>
-          </Reveal>
+    <section id="faq" className="relative overflow-clip pt-20 pb-20 lg:min-h-[889px] lg:pb-0">
+      <div aria-hidden="true" className="absolute inset-y-0 left-1/2 w-[1920px] -translate-x-1/2 -scale-x-100 overflow-hidden">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/faq/neon.webp"
+          alt=""
+          className="absolute top-[-39.76%] left-[-8.03%] h-[171.09%] w-[138.61%] max-w-none"
+        />
+        <div className="absolute inset-0 bg-black/85" />
+      </div>
 
-          <Reveal delay={120}>
-            <Accordion
-              items={FAQS.map((faq) => ({
-                title: faq.question,
-                content: faq.answer,
-              }))}
-              defaultOpen={0}
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-start gap-12 px-4 sm:px-6 lg:flex-row lg:gap-[195px] lg:px-8">
+        <Reveal className="w-full lg:w-[520px] lg:shrink-0">
+          <div className="flex flex-col items-start gap-8">
+            <SectionHeading
+              align="left"
+              sparkles
+              pill="Frequently Asked Question"
+              title={
+                <>
+                  <span className="text-accent">Most Asked Questions</span>{" "}
+                  <br className="hidden lg:block" />
+                  On Our SMM Panel
+                </>
+              }
+              description={
+                <p>
+                  See our replies to some of the most asked <br className="hidden lg:block" />
+                  questions about SMM panels.
+                </p>
+              }
             />
-          </Reveal>
-        </div>
-      </Container>
+            <Button size="lg">
+              Contact Us
+              <ArrowUpRight />
+            </Button>
+          </div>
+        </Reveal>
+
+        <Reveal delay={120} className="w-full lg:w-[685px] lg:shrink-0">
+          <Accordion items={FAQS} defaultOpen={0} />
+        </Reveal>
+      </div>
     </section>
   );
 }

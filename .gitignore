@@ -18,8 +18,8 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*
-!.env.example
+.env
+.env.example
 
 # vercel
 .vercel
@@ -27,3 +27,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# playwright mcp screenshots
+/.playwright-mcp/

@@ -29,12 +29,13 @@ export default function Home() {
         <Services />
         <Steps />
         <Payments />
+        <Features />
         <Story />
         <Advantages />
-        <Features />
         <Benefits />
         <Affiliate />
         <Reviews />
+        <Features id="key-features" spaced={false} />
         <Testimonials />
         <Countries />
         <Faq />

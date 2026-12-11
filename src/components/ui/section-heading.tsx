@@ -1,48 +1,79 @@
 import type { ReactNode } from "react";
+import Pill from "@/components/ui/pill";
 import { cn } from "@/lib/utils";
 
 export interface SectionHeadingProps {
   pill: string;
   title: ReactNode;
-  description?: string;
+  description?: ReactNode;
   align?: "center" | "left";
+  /** Row of five sparkles above the pill (Figma "sparkling"). */
+  sparkles?: boolean;
   className?: string;
+  descriptionClassName?: string;
+}
+
+const SPARKLES = [10, 20, 30, 20, 10];
+
+export function Sparkles() {
+  return (
+    <div className="flex items-center gap-0.5" aria-hidden="true">
+      {SPARKLES.map((size, i) => (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          key={i}
+          src={`/images/common/sparkle-${size}.svg`}
+          alt=""
+          width={size}
+          height={size}
+          style={{ width: size, height: size }}
+        />
+      ))}
+    </div>
+  );
 }
 
 /**
- * Section heading per the Figma spec:
- * - Pill: Geist SemiBold 600, 12px, letter-spacing 15%, #FF8A3D;
- *   fill #231F20, border 1px #8F542E, radius 8px, padding 6px 16px.
- * - H2: Geist Mono Medium 500, 28px, line-height 140%,
- *   letter-spacing -4%, centred.
- * - Body: Geist Medium 500, 16px, line-height 150-160%, #D2D2D2.
+ * Section heading per Figma ("Text" blocks, e.g. 1:9703):
+ * sparkles + tag (gap 8), then H2 Geist Mono Medium 28 / 140%, tracking
+ * -1.12px, #F7F2F2, then body Geist Medium 14 / 150%, #D2D2D2 (gap 16).
  */
 export default function SectionHeading({
   pill,
   title,
   description,
   align = "center",
+  sparkles = false,
   className,
+  descriptionClassName,
 }: SectionHeadingProps) {
   return (
     <div
       className={cn(
-        "flex flex-col gap-4",
+        "flex flex-col gap-2",
         align === "center" ? "items-center text-center" : "items-start text-left",
         className,
       )}
     >
-      <span className="inline-flex items-center rounded-lg border border-pill-border bg-primary-black px-4 py-1.5 text-xs font-semibold tracking-[0.15em] text-accent uppercase">
-        {pill}
-      </span>
-      <h2 className="max-w-3xl font-mono text-[28px] leading-[1.4] font-medium tracking-[-0.04em] text-foreground">
-        {title}
-      </h2>
-      {description ? (
-        <p className="max-w-2xl text-base leading-[1.6] text-muted">
-          {description}
-        </p>
-      ) : null}
+      <div className={cn("flex flex-col gap-2", align === "center" ? "items-center" : "items-start")}>
+        {sparkles ? <Sparkles /> : null}
+        <Pill>{pill}</Pill>
+      </div>
+      <div className={cn("flex flex-col gap-4", align === "center" ? "items-center" : "items-start")}>
+        <h2 className="font-mono text-[22px] leading-[1.4] font-medium tracking-[-0.04em] text-[#f7f2f2] sm:text-[28px]">
+          {title}
+        </h2>
+        {description ? (
+          <div
+            className={cn(
+              "text-sm leading-[1.5] font-medium text-[#d2d2d2]",
+              descriptionClassName ?? "max-w-[800px]",
+            )}
+          >
+            {description}
+          </div>
+        ) : null}
+      </div>
     </div>
   );
 }

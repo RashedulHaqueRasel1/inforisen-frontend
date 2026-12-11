@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="221" height="221" viewBox="0 0 221 221" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="flash 1" clip-path="url(#clip0_0_67)">
+<g id="Vector" opacity="0.5" filter="url(#filter0_f_0_67)">
+<path d="M183.228 147.577C183.255 146.134 182.697 145.114 181.555 144.517L147.857 126.928L208.925 91.3852C209.945 90.8242 210.543 89.6787 210.42 88.5213C210.297 87.364 209.739 86.3439 208.597 85.7477L162.904 61.8975C161.762 61.3013 160.606 61.427 159.587 61.988L71.9027 125.547C70.883 126.108 70.2851 127.253 70.4079 128.411C70.5307 129.568 71.3739 130.737 72.2306 131.184L101.645 146.538L29.7469 206.31C28.5777 207.158 28.4015 208.888 29.0952 210.343C29.2313 210.779 29.8026 211.077 30.3738 211.375C31.2306 211.822 32.2367 211.983 33.1071 211.708L181.299 150.579C182.318 150.017 183.202 149.021 183.228 147.577ZM50.3846 197.404L109.546 148.111C110.28 147.401 110.728 146.541 110.606 145.384C110.333 144.513 109.776 143.493 108.919 143.046L79.7895 127.842L161.628 68.5199L200.467 88.7925L139.113 124.186C138.093 124.747 137.495 125.892 137.618 127.05C137.741 128.207 138.299 129.227 139.441 129.823L172.569 147.115L50.3846 197.404Z" fill="#FF8A3D"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_67" x="18.6878" y="51.505" width="201.748" height="170.338" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="5" result="effect1_foregroundBlur_0_67"/>
+</filter>
+<clipPath id="clip0_0_67">
+<rect width="221" height="221" fill="white"/>
+</clipPath>
+</defs>
+</svg>

@@ -1,269 +1,359 @@
 "use client";
 
 import { useState } from "react";
-import Container from "@/components/ui/container";
-import Button from "@/components/ui/button";
+import Image from "next/image";
+import Button, { ArrowUpRight } from "@/components/ui/button";
 import SectionHeading from "@/components/ui/section-heading";
+import Divider from "@/components/ui/divider";
 import Reveal from "@/components/common/Reveal";
 import { cn } from "@/lib/utils";
 
 interface Platform {
   id: string;
   name: string;
-  /** Short mark shown on the showcase panel. */
-  mark: string;
-  /** Gradient used for the platform's showcase panel. */
-  panelGradient: string;
   heading: string;
   copy: string;
 }
 
-const PLATFORMS: Platform[] = [
+const ROW_ONE: Platform[] = [
   {
     id: "facebook",
     name: "Facebook",
-    mark: "f",
-    panelGradient: "from-[#1877f2] via-[#0d5fd6] to-[#0a3d91]",
     heading: "Best SMM Panel for Facebook",
     copy: "Use our Facebook SMM panel customized advertising and engagement methods to extend your reach and drive meaningful conversations on Facebook. It's essential to choose a reputable and trustworthy provider that prioritizes security and adheres to best practices to ensure the safety of your accounts.",
   },
   {
     id: "instagram",
     name: "Instagram",
-    mark: "ig",
-    panelGradient: "from-[#feda75] via-[#d62976] to-[#962fbf]",
     heading: "Best SMM Panel for Instagram",
     copy: "Grow your Instagram with real-looking followers, likes, views and story engagement. Our Instagram services are tuned for steady, natural-looking delivery so your reach climbs without putting your account at risk.",
   },
   {
     id: "youtube",
     name: "YouTube",
-    mark: "yt",
-    panelGradient: "from-[#ff0000] via-[#c81e1e] to-[#7f1d1d]",
     heading: "Best SMM Panel for YouTube",
     copy: "Boost views, subscribers and watch time with YouTube services built for creators. From channel growth to video ranking support, our panel helps your content get discovered by the audience that matters.",
   },
   {
     id: "linkedin",
     name: "LinkedIn",
-    mark: "in",
-    panelGradient: "from-[#0a66c2] via-[#084e96] to-[#063a6e]",
     heading: "Best SMM Panel for LinkedIn",
     copy: "Build authority on LinkedIn with followers, post engagement and company-page growth. Ideal for founders, agencies and B2B brands that want their expertise to reach decision-makers.",
   },
   {
     id: "x",
     name: "X (Twitter)",
-    mark: "x",
-    panelGradient: "from-[#1f2937] via-[#111827] to-black",
     heading: "Best SMM Panel for X (Twitter)",
     copy: "Grow fast on X with followers, likes, reposts and impressions. Our X services help your posts break out of your circle and reach trending conversations in your niche.",
   },
   {
     id: "tiktok",
     name: "TikTok",
-    mark: "tk",
-    panelGradient: "from-[#25f4ee] via-[#111827] to-[#fe2c55]",
     heading: "Best SMM Panel for TikTok",
     copy: "Go viral on TikTok with followers, likes, views and shares that push your videos onto the For You feed. Fast-start delivery keeps your momentum going while your content is still fresh.",
   },
+];
+
+const ROW_TWO: Platform[] = [
   {
     id: "telegram",
     name: "Telegram",
-    mark: "tg",
-    panelGradient: "from-[#229ed9] via-[#1c7fb0] to-[#0f4c6e]",
     heading: "Best SMM Panel for Telegram",
     copy: "Grow your Telegram channel and group with real-looking members, post views and reactions. Perfect for communities, signal groups and brands building a direct line to their audience.",
   },
   {
     id: "spotify",
     name: "Spotify",
-    mark: "sp",
-    panelGradient: "from-[#1db954] via-[#15803d] to-[#052e16]",
     heading: "Best SMM Panel for Spotify",
     copy: "Get your music heard with Spotify plays, followers and playlist support. Our Spotify services help independent artists and labels reach new listeners every day.",
   },
   {
     id: "soundcloud",
     name: "Sound Cloud",
-    mark: "sc",
-    panelGradient: "from-[#ff5500] via-[#cc4400] to-[#7c2d12]",
     heading: "Best SMM Panel for SoundCloud",
     copy: "Push your tracks further on SoundCloud with plays, likes, reposts and followers. Built for producers and artists who want their sound discovered.",
   },
   {
     id: "threads",
     name: "Threads",
-    mark: "th",
-    panelGradient: "from-[#374151] via-[#111827] to-black",
     heading: "Best SMM Panel for Threads",
     copy: "Build your presence on Threads with followers and post engagement that gets your ideas into the conversation early, while the platform is still growing fast.",
   },
   {
     id: "discord",
     name: "Discord",
-    mark: "dc",
-    panelGradient: "from-[#5865f2] via-[#4752c4] to-[#2e3480]",
     heading: "Best SMM Panel for Discord",
     copy: "Grow your Discord server with members and activity that make your community feel alive from day one. Ideal for gaming, crypto and creator communities.",
   },
   {
     id: "traffic",
     name: "Traffic",
-    mark: "tr",
-    panelGradient: "from-accent-light via-accent to-accent-deep",
     heading: "Best SMM Panel for Website Traffic",
     copy: "Drive targeted visitors to your website with traffic services that support your SEO and campaign goals. Choose your volume and watch the sessions roll in.",
   },
   {
     id: "shopee",
     name: "Shopee",
-    mark: "sh",
-    panelGradient: "from-[#ee4d2d] via-[#c93a1e] to-[#7c1d0e]",
     heading: "Best SMM Panel for Shopee",
     copy: "Boost your Shopee store with followers, likes and product engagement that build trust with shoppers and lift your listings in search.",
   },
 ];
 
-/** Decorative heart / target / rocket marks on the showcase panel. */
-function ShowcaseMotifs() {
+const PLATFORMS = [...ROW_ONE, ...ROW_TWO];
+const ICON_DIR = "/images/services/icons";
+
+/** 24px platform icon, cropped exactly like the Figma image fills. */
+function PlatformIcon({ id }: { id: string }) {
+  if (id === "traffic") {
+    return (
+      <span className="relative size-6 shrink-0">
+        <Crop src={`${ICON_DIR}/flickr.png`} className="top-[-14.05%] left-[-12.5%] size-[125%]" />
+        <span className="absolute top-[7px] left-[6px] size-3 rounded-md bg-[#d4d5d4]" />
+        <span className="absolute top-[6px] left-[6px] size-3 overflow-hidden">
+          <Crop src={`${ICON_DIR}/globe.png`} className="top-[-15.94%] left-[-32.62%] h-[125%] w-[165.34%]" />
+        </span>
+      </span>
+    );
+  }
+  if (id === "shopee") {
+    return (
+      <span className="relative size-6 shrink-0">
+        <Crop src={`${ICON_DIR}/reddit.png`} className="top-[-10%] left-[-10%] size-[120%]" />
+        <span className="absolute top-2 left-[7px] size-2.5 overflow-hidden">
+          <Crop src={`${ICON_DIR}/shopee.png`} className="top-[-22.36%] left-[-21.53%] size-[147.19%]" />
+        </span>
+      </span>
+    );
+  }
   return (
-    <div aria-hidden="true" className="absolute inset-0">
-      <svg
-        viewBox="0 0 24 24"
-        className="absolute top-6 right-8 h-10 w-10 text-white/80"
-        fill="currentColor"
-      >
-        <path d="M12 21s-7.5-4.9-9.7-9.2C.7 8.6 2.4 5 5.8 5c2 0 3.4 1.1 4.2 2.4h4c.8-1.3 2.2-2.4 4.2-2.4 3.4 0 5.1 3.6 3.5 6.8C19.5 16.1 12 21 12 21z" />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        className="absolute bottom-8 left-6 h-12 w-12 text-white/70"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-      >
-        <circle cx="12" cy="12" r="9" />
-        <circle cx="12" cy="12" r="5" />
-        <circle cx="12" cy="12" r="1.4" fill="currentColor" />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        className="absolute right-6 bottom-6 h-12 w-12 -rotate-45 text-white/80"
-        fill="currentColor"
-      >
-        <path d="M12 2c3 2 4.5 5.5 4.5 9l2.5 3-4 .5c-.8 2.3-2 4-3 5-1-1-2.2-2.7-3-5l-4-.5 2.5-3C7.5 7.5 9 4 12 2zm0 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
-      </svg>
+    <span className="relative size-6 shrink-0 overflow-hidden">
+      <Crop
+        src={`${ICON_DIR}/${id}.png`}
+        className={id === "facebook" ? "top-[-16.67%] left-[-16.67%] size-[133.33%]" : "top-[-12.5%] left-[-12.5%] size-[125%]"}
+      />
+    </span>
+  );
+}
+
+function Crop({ src, className }: { src: string; className: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" className={cn("absolute max-w-none", className)} />;
+}
+
+function PlatformTab({
+  platform,
+  active,
+  width,
+  onSelect,
+}: {
+  platform: Platform;
+  active: boolean;
+  width: string;
+  onSelect: () => void;
+}) {
+  return (
+    <Button
+      variant={active ? "primary" : "outline"}
+      role="tab"
+      aria-selected={active}
+      aria-controls="service-panel"
+      onClick={onSelect}
+      className={width}
+    >
+      <PlatformIcon id={platform.id} />
+      {platform.name}
+    </Button>
+  );
+}
+
+/* Facebook illustration (Figma 1:9772): 580x488, positions in px. On small
+ * screens the whole composition is zoomed down as one piece. */
+function Showcase({ platform }: { platform: Platform }) {
+  const isFacebook = platform.id === "facebook";
+  return (
+    <div className="relative h-[488px] w-[580px] shrink-0 overflow-clip max-sm:[zoom:0.55]">
+      <Image
+        src="/images/services/subtract.svg"
+        alt=""
+        width={440}
+        height={306}
+        className="absolute top-[161px] left-[100.82px] h-[306px] w-[440px] max-w-none"
+      />
+      {/* Character, lower part clipped to the orange card */}
+      <div className="absolute top-0 left-[125px] h-[488px] w-[325px] -scale-x-100 [clip-path:inset(161px_0_21px_0)]">
+        <Image src="/images/services/character-laptop.png" alt="" fill sizes="325px" className="object-cover" />
+      </div>
+      <Rocket clip />
+      <div className="absolute top-[52.19px] left-[2.01px] flex size-[246.615px] items-center justify-center">
+        <Image
+          src="/images/services/heart.png"
+          alt=""
+          width={400}
+          height={400}
+          className="size-[181px] max-w-none shrink-0 -rotate-[29.46deg] object-cover"
+        />
+      </div>
+      <Image
+        src="/images/services/target.png"
+        alt=""
+        width={600}
+        height={600}
+        className="absolute top-[262px] left-[-37px] size-[297px] max-w-none -scale-x-100 object-cover"
+      />
+      {isFacebook ? (
+        <Image
+          src="/images/services/facebook-3d.png"
+          alt="Facebook"
+          width={400}
+          height={407}
+          className="absolute top-[71px] left-[373.82px] h-[202px] w-[199px] max-w-none object-cover"
+        />
+      ) : (
+        <span className="absolute top-[86px] left-[388px] size-[170px] overflow-hidden rounded-[40px] drop-shadow-[0_20px_30px_rgba(0,0,0,0.45)]">
+          <Crop src={`${ICON_DIR}/${platform.id === "traffic" ? "flickr" : platform.id === "shopee" ? "reddit" : platform.id}.png`} className="top-[-12.5%] left-[-12.5%] size-[125%]" />
+        </span>
+      )}
+      {/* Character, upper part */}
+      <div className="absolute top-0 left-[125px] h-[467px] w-[325px] -scale-x-100 overflow-hidden">
+        <Image
+          src="/images/services/character-laptop.png"
+          alt="Marketer holding a laptop"
+          width={832}
+          height={1248}
+          sizes="325px"
+          className="absolute top-0 left-[-0.05%] h-[104.5%] w-[100.1%] max-w-none"
+        />
+      </div>
+      <Rocket />
     </div>
   );
 }
 
+function Rocket({ clip = false }: { clip?: boolean }) {
+  return (
+    <div className="absolute top-[285px] left-[419px] flex size-[203.652px] items-center justify-center">
+      <div
+        className={cn(
+          "relative size-[200px] shrink-0 rotate-[1.06deg]",
+          clip && "[clip-path:inset(0_78px_18px_0_round_0_0_12px_0)]",
+        )}
+      >
+        {[0, 1].map((i) => (
+          <span key={i} className="absolute inset-0 overflow-hidden">
+            <Image
+              src="/images/services/rocket.png"
+              alt=""
+              width={440}
+              height={440}
+              className="absolute top-[-4.11%] left-[-4.86%] size-[109.59%] max-w-none"
+            />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* Figma "SMM Panel Services" (1:9696): 1920x1205. */
 export default function Services() {
   const [activeId, setActiveId] = useState("facebook");
   const active = PLATFORMS.find((p) => p.id === activeId) ?? PLATFORMS[0];
 
   return (
-    <section id="services" className="relative overflow-hidden py-[75px]">
+    <section id="services" className="relative mt-[150px] overflow-x-clip">
+      {/* Texture background: 20% luminosity, clipped to 1920x1263 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-1/3 -left-40 h-96 w-96 rounded-full bg-accent/5 blur-3xl"
+        className="pointer-events-none absolute top-0 left-1/2 h-[1263px] w-[1920px] -translate-x-1/2 bg-[url(/images/services/bg-texture.png)] bg-[length:1920px_1263px] opacity-20 mix-blend-luminosity"
       />
-      <Container>
-        <Reveal>
-          <SectionHeading
-            pill="SMM Panel Services"
-            title={
-              <>
-                Our Affordable{" "}
-                <span className="text-accent">SMM Panel Services</span> for
-                Your Brand Success
-              </>
-            }
-            description="Our social media marketing panel services cover every major platform at prices starting at $0.01. Resellers, creators, and businesses use our panel to grow their follower base, increase engagement, and drive conversions without overspending on social media marketing."
-          />
-        </Reveal>
 
-        {/* Platform tabs */}
-        <Reveal delay={100}>
-          <div
-            className="mt-10 flex flex-wrap justify-center gap-2.5"
-            role="tablist"
-            aria-label="Platforms"
-          >
-            {PLATFORMS.map((platform) => (
-              <button
-                key={platform.id}
-                type="button"
-                role="tab"
-                aria-selected={activeId === platform.id}
-                onClick={() => setActiveId(platform.id)}
-                className={cn(
-                  "flex h-14 cursor-pointer items-center rounded-full border px-5 text-sm font-semibold transition-all duration-200",
-                  activeId === platform.id
-                    ? "border-transparent bg-gradient-to-r from-accent to-accent-deep text-white shadow-lg shadow-accent/30"
-                    : "border-border bg-card text-muted hover:border-accent/50 hover:text-foreground",
-                )}
-              >
-                {platform.name}
-              </button>
-            ))}
-          </div>
-        </Reveal>
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-start gap-20 px-4 sm:px-6 lg:px-8">
+        <Divider />
 
-        {/* Divider: 1400x1 gradient #000 -> #FF7700 -> #000 */}
-        <div aria-hidden="true" className="divider-gradient mt-10 w-full" />
+        <div className="flex w-full flex-col items-center gap-[60px]">
+          <Reveal className="w-full max-w-[885px]">
+            <SectionHeading
+              sparkles
+              pill="SMM Panel Services"
+              title={
+                <>
+                  Our Affordable <span className="text-accent">SMM Panel Services</span> for Your
+                  Brand Success
+                </>
+              }
+              description={
+                <p>
+                  Our social media marketing panel services cover every major platform at prices
+                  starting at $0.01. Resellers, <br className="hidden lg:block" />
+                  creators, and businesses use our panel to grow their follower base, increase
+                  engagement, and drive <br className="hidden lg:block" />
+                  conversions without overspending on social media marketing.
+                </p>
+              }
+            />
+          </Reveal>
 
-        {/* Showcase */}
-        <Reveal delay={150} className="mt-10">
-          <div className="border-gradient-gold-card overflow-hidden rounded-[2rem]">
-            <div className="grid grid-cols-1 lg:grid-cols-2">
-              {/* Visual panel */}
-              <div
-                className={cn(
-                  "relative flex min-h-[320px] items-center justify-center overflow-hidden bg-gradient-to-br p-8 transition-all duration-500 lg:min-h-[420px]",
-                  active.panelGradient,
-                )}
-              >
-                <ShowcaseMotifs />
-                <div
-                  aria-hidden="true"
-                  className="bg-dots absolute inset-0 opacity-20 [mask-image:radial-gradient(circle_at_30%_30%,black,transparent_70%)]"
-                />
-                <div className="relative text-center">
-                  <span className="mx-auto flex h-24 w-24 items-center justify-center rounded-3xl bg-white/15 text-4xl font-extrabold text-white ring-1 ring-white/30 backdrop-blur sm:h-28 sm:w-28">
-                    {active.mark}
-                  </span>
-                  <p className="mt-5 font-mono text-sm tracking-widest text-white/85 uppercase">
-                    {active.name} Growth
-                  </p>
-                  <p className="mt-1 text-2xl font-bold text-white">
-                    From $0.01
-                  </p>
+          <div className="flex w-full flex-col gap-12">
+            <Reveal delay={100}>
+              <div className="flex flex-col gap-4" role="tablist" aria-label="Platforms">
+                <div className="flex flex-wrap justify-center gap-3 xl:flex-nowrap xl:justify-between xl:gap-0">
+                  {ROW_ONE.map((p) => (
+                    <PlatformTab
+                      key={p.id}
+                      platform={p}
+                      active={p.id === activeId}
+                      width="w-[220px]"
+                      onSelect={() => setActiveId(p.id)}
+                    />
+                  ))}
+                </div>
+                <div className="flex flex-wrap justify-center gap-3 xl:flex-nowrap xl:justify-between xl:gap-0">
+                  {ROW_TWO.map((p) => (
+                    <PlatformTab
+                      key={p.id}
+                      platform={p}
+                      active={p.id === activeId}
+                      width="w-[186px]"
+                      onSelect={() => setActiveId(p.id)}
+                    />
+                  ))}
                 </div>
               </div>
+            </Reveal>
 
-              {/* Copy */}
-              <div className="flex flex-col items-start justify-center p-8 sm:p-10 lg:p-12">
-                <h3 className="text-2xl font-semibold text-accent">
-                  {active.heading}
-                </h3>
-                <p className="mt-4 leading-[1.6] text-muted">{active.copy}</p>
-                <Button className="mt-7">
-                  Our {active.name} Service <span aria-hidden="true">↗</span>
-                </Button>
+            <Reveal delay={150}>
+              <div
+                id="service-panel"
+                role="tabpanel"
+                className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[20px] border border-[#fdf5a6] px-6 pt-1 pb-10 lg:h-[499px] lg:flex-row lg:items-start lg:gap-10 lg:px-10 lg:pb-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[url(/images/common/button-noise.png)] bg-[length:307.2px_307.2px] opacity-40 mix-blend-plus-lighter"
+                />
+                <Showcase platform={active} />
+                <div className="flex max-w-[600px] flex-col items-start gap-8 lg:mt-[126px]">
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-2xl leading-[1.5] font-semibold text-accent">{active.heading}</h3>
+                    <p className="text-base leading-[1.5] font-medium text-[#d2d2d2]">{active.copy}</p>
+                  </div>
+                  <Button size="lg">
+                    Our {active.name === "X (Twitter)" ? "X" : active.name} Service
+                    <ArrowUpRight />
+                  </Button>
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
-        </Reveal>
 
-        <Reveal delay={100}>
-          <div className="mt-10 flex justify-center">
-            <Button size="lg">
-              View More Services &amp; Prices <span aria-hidden="true">↗</span>
-            </Button>
-          </div>
-        </Reveal>
-      </Container>
+          <Button size="lg">
+            View More Services &amp; Prices
+            <ArrowUpRight />
+          </Button>
+        </div>
+
+        <Divider />
+      </div>
     </section>
   );
 }

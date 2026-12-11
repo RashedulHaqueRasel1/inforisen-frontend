@@ -1,6 +1,6 @@
 # Figma Inspect Tokens — Inforisen Task (verified 2026-12-09 21:31, signed-in Properties-panel read)
 Source: Figma file "inforisen frontend task ( intern)", frame "# Home" 1920 x 18,904 px.
-Dev Mode is gated for this viewer account ("Request access") — no CSS export; gradient angles + H1 fill hex unknown (H1 visually white + orange span).
+Update 2026-12-10: Dev Mode access is now available through the Figma MCP — see DESIGN.md (the main token reference).
 
 ## Colours (Figma variables)
 - Page BG: #000000 (Public-Page-BG-Dark)

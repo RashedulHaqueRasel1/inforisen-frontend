@@ -1,86 +1,67 @@
-import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
+import CardCarousel, { type CarouselCard } from "@/components/common/CardCarousel";
 import Reveal from "@/components/common/Reveal";
+import { cn } from "@/lib/utils";
 
-function CodeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m8 6-6 6 6 6M16 6l6 6-6 6" />
-    </svg>
-  );
-}
-
-function LayersIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m12 2 10 5.5-10 5.5L2 7.5 12 2z" />
-      <path d="m2 12.5 10 5.5 10-5.5" />
-      <path d="m2 17.5 10 5.5 10-5.5" opacity="0.45" />
-    </svg>
-  );
-}
-
-function DropletIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 2.7s6.5 7 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.7 12 2.7 12 2.7z" />
-      <path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5" />
-    </svg>
-  );
-}
-
-const FEATURES = [
+const FEATURES: CarouselCard[] = [
   {
-    icon: <CodeIcon />,
     title: "API Integration",
-    text: "Free API — connect your own panel, website or store and place automatic orders.",
+    text: "Our SMM panel API runs on REST with JSON response, free for all accounts, no separate signup needed. Resellers and developers can place orders, check live order status, pull the full service list, manage refills, cancel orders, and check account balance, all programmatically. Connect once and automate everything from a single integration.",
+    icon: "/images/features/api-integration.png",
+    iconWidth: 80,
+    iconHeight: 80,
   },
   {
-    icon: <LayersIcon />,
     title: "Mass Order",
-    text: "Place multiple orders in one request. Built for agencies and resellers.",
+    text: "Stop placing orders one by one. With mass ordering, you submit everything in a single go, multiple links, multiple platforms, and no volume limit. Every mass order runs at wholesale pricing, so the bigger your campaign. The more you order, the more you save.",
+    icon: "/images/features/mass-order.png",
+    iconWidth: 70,
+    iconHeight: 70,
   },
   {
-    icon: <DropletIcon />,
     title: "Drip Feed System",
-    text: "Set quantity per interval for gradual, natural-looking delivery.",
+    text: "Our panel automatically detects order size and delivers gradually, with no manual setup needed. Larger orders trigger drip feed by default, spreading delivery over time so growth looks natural and avoids sudden spikes that could flag your account. Available across most services on the panel.",
+    icon: "/images/features/drip-feed.png",
+    iconWidth: 80,
+    iconHeight: 71,
   },
 ];
 
-export default function Features() {
+/* Figma "Advantages of Using" / Key Features (1:10748): 1920x914, padding 79 / 260.
+ * The Figma page repeats this section unchanged as 1:11376, so it takes an id
+ * and whether it opens with the 150px section gap. */
+export default function Features({ id = "features", spaced = true }: { id?: string; spaced?: boolean }) {
   return (
-    <section id="features" className="py-16 lg:py-24">
-      <Container>
-        <Reveal>
+    <section id={id} className={cn("relative overflow-x-clip py-[79px] lg:min-h-[914px]", spaced && "mt-[150px]")}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/images/features/bg-glow.svg"
+        alt=""
+        className="pointer-events-none absolute top-[-200px] left-[calc(50%-1460px)] h-[1314px] w-[2920px] max-w-none"
+      />
+      <div className="relative mx-auto flex w-full max-w-[1464px] flex-col items-center gap-[60px] px-4 sm:px-6 lg:px-8">
+        <Reveal className="w-full max-w-[885px]">
           <SectionHeading
+            sparkles
             pill="Key Features"
             title={
               <>
-                Our SMM Panel Platform Comes With{" "}
-                <span className="text-accent">Powerful Features</span>
+                Key Features of <span className="text-accent">Our SMM Panel</span>
               </>
+            }
+            description={
+              <p>
+                From API integration to drip-feed control, every feature in our SMM panel is built
+                to give <br className="hidden md:block" />
+                resellers, creators, and agencies full control over how their orders run.
+              </p>
             }
           />
         </Reveal>
-
-        <div className="mt-12 grid gap-4 md:grid-cols-3">
-          {FEATURES.map((feature, i) => (
-            <Reveal key={feature.title} delay={i * 90} className="h-full">
-              <div className="group h-full rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 sm:p-8">
-                <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-accent/15 text-accent transition-colors group-hover:bg-accent group-hover:text-white">
-                  {feature.icon}
-                </span>
-                <h3 className="mt-5 font-mono text-xl font-bold text-foreground">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {feature.text}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </Container>
+        <Reveal delay={100} className="w-full">
+          <CardCarousel cards={FEATURES} label="feature" />
+        </Reveal>
+      </div>
     </section>
   );
 }

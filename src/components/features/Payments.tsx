@@ -1,142 +1,126 @@
-import Container from "@/components/ui/container";
-import Button from "@/components/ui/button";
+import type { CSSProperties } from "react";
+import Button, { ArrowUpRight } from "@/components/ui/button";
+import SectionHeading from "@/components/ui/section-heading";
 import Reveal from "@/components/common/Reveal";
-import { cn } from "@/lib/utils";
 
-const METHODS = [
-  "Visa",
-  "Mastercard",
-  "American Express",
-  "UnionPay",
-  "bKash",
-  "Nagad",
-  "Rocket",
-  "Upay",
-  "OK Wallet",
-  "Tap",
-  "Islamic Wallet",
-  "CellFin",
-  "MTB",
-  "CityTouch",
-  "Dmoney",
-  "MCash",
-  "DBL Nexus",
-  "MeghnaPay",
+/* Orbit visual (Figma 1:10660) is 1400x524. Positions use container-query
+ * units (1cqw = 14px at full width) so it scales as one piece. */
+const u = (px: number) => `${(px / 14).toFixed(4)}cqw`;
+
+const DIR = "/images/payments";
+
+/* Logo bubbles: 80px circle at (x, y), logo box inside it. */
+const LOGOS = [
+  { name: "DBL Nexus Pay", x: 659, y: 180, src: `${DIR}/nexus-pay.png`, logo: [674, 195, 50, 50] },
+  { name: "UnionPay", x: 659, y: 428, src: `${DIR}/unionpay.svg`, logo: [674, 443, 50, 50] },
+  { name: "Mastercard", x: 1046, y: 92, src: `${DIR}/mastercard.svg`, logo: [1061, 117, 50, 30] },
+  { name: "American Express", x: 290, y: 92, src: `${DIR}/american-express.svg`, logo: [305, 107, 50, 50] },
+  { name: "Visa", x: 124, y: 353, src: `${DIR}/visa.svg`, logo: [134, 379, 60, 33] },
+  { name: "Upay", x: 1216, y: 353, src: `${DIR}/upay.png`, logo: [1231.02, 368, 50, 50] },
+  { name: "bKash", x: 436, y: 289, src: `${DIR}/bkash.svg`, logo: [446, 315, 60, 27] },
+  { name: "Nagad", x: 882, y: 293, src: `${DIR}/nagad.svg`, logo: [892, 313, 60, 40] },
 ];
 
-/** Payment logos placed on the orbit rings (desktop visual). */
-const ORBIT_LOGOS = [
-  { label: "Visa", ring: 0, angle: 205, offset: 0 },
-  { label: "Mastercard", ring: 0, angle: 330, offset: 0 },
-  { label: "American Express", ring: 1, angle: 160, offset: 0 },
-  { label: "Rocket", ring: 1, angle: 25, offset: 0 },
-  { label: "bKash", ring: 1, angle: 285, offset: 0 },
-  { label: "Nagad", ring: 2, angle: 110, offset: 0 },
-  { label: "Upay", ring: 2, angle: 200, offset: 0 },
-  { label: "UnionPay", ring: 2, angle: 340, offset: 0 },
+/* Small white "comet" dots on the rings: box position, box size, rotation. */
+const DOTS = [
+  { x: 778.27, y: 201.02, size: 12.734, rotate: 176.38 },
+  { x: 386, y: 159, size: 12.734, rotate: 176.38 },
+  { x: 688, y: 329.95, size: 12.048, rotate: -179.77 },
+  { x: 184, y: 239, size: 12.048, rotate: -179.77 },
+  { x: 1059.5, y: 289.34, size: 14.498, rotate: 166.32 },
+  { x: 823.38, y: 448.02, size: 12.617, rotate: 176.97 },
+  { x: 357, y: 428, size: 12.617, rotate: 176.97 },
 ];
 
-/**
- * Position a badge on an elliptical ring.
- * ring 0 = innermost, 2 = outermost. Angles in degrees.
- */
-function orbitStyle(ring: number, angleDeg: number): React.CSSProperties {
-  const rx = [26, 38, 48][ring] ?? 38;
-  const ry = [13, 20, 27][ring] ?? 20;
-  const rad = (angleDeg * Math.PI) / 180;
-  return {
-    left: `${50 + rx * Math.cos(rad)}%`,
-    top: `${50 + ry * Math.sin(rad)}%`,
-    transform: "translate(-50%, -50%)",
-  };
+const box = (x: number, y: number, w: number, h: number): CSSProperties => ({
+  left: u(x),
+  top: u(y),
+  width: u(w),
+  height: u(h),
+});
+
+function Orbit() {
+  return (
+    <div className="@container relative aspect-[1400/524] w-full" aria-hidden="true">
+      {/* eslint-disable @next/next/no-img-element */}
+      <img src={`${DIR}/orbits.svg`} alt="" className="absolute max-w-none" style={box(0, -26, 1400, 484)} />
+      {DOTS.map((dot, i) => (
+        <span
+          key={i}
+          className="absolute flex items-center justify-center"
+          style={box(dot.x, dot.y, dot.size, dot.size)}
+        >
+          <span
+            className="relative shrink-0 bg-white"
+            style={{ width: u(12), height: u(12), borderRadius: u(12), rotate: `${dot.rotate}deg` }}
+          >
+            <span
+              className="absolute top-1/4 right-3/4 bottom-1/4 left-[-25%] bg-white"
+              style={{ borderRadius: u(6) }}
+            />
+          </span>
+        </span>
+      ))}
+      {LOGOS.map((logo) => (
+        <span key={logo.name}>
+          <img
+            src={`${DIR}/logo-circle.svg`}
+            alt=""
+            className="absolute max-w-none"
+            style={box(logo.x - 14, logo.y - 14, 109, 109)}
+          />
+          <img
+            src={logo.src}
+            alt=""
+            className="absolute max-w-none object-cover"
+            style={box(logo.logo[0], logo.logo[1], logo.logo[2], logo.logo[3])}
+          />
+        </span>
+      ))}
+      {/* eslint-enable @next/next/no-img-element */}
+    </div>
+  );
 }
 
+/* Figma "Payment Methods" (1:10636): 1400x843. */
 export default function Payments() {
   return (
-    <section id="payments" className="relative overflow-hidden py-[75px]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-1/2 h-72 w-[42rem] -translate-x-1/2 rounded-full bg-accent/5 blur-3xl"
-      />
-      <Container>
-        <Reveal>
-          <div className="flex flex-col items-center text-center">
-            <h2 className="max-w-2xl font-mono text-[28px] leading-[1.4] font-medium tracking-[-0.04em] text-foreground">
-              For International User and{" "}
-              <span className="text-accent">Local Users</span>
-            </h2>
-            <p className="mt-5 max-w-3xl text-base leading-[1.6] text-muted">
-              Visa, Mastercard, American Express, UnionPay, bKash, Nagad,
-              Rocket, Upay, OK Wallet, Tap, Islamic Wallet, CellFin, MTB,
-              CityTouch, Dmoney, MCash, DBL Nexus, and MeghnaPay — all accepted.
-              Every transaction is verified through Pay Station and EPS
-              gateways.
-            </p>
-            <div className="mt-8">
-              <Button size="lg">
-                Create An Account <span aria-hidden="true">↗</span>
-              </Button>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Orbit visual (desktop) — EPS card: radius 20px, border 2px #FF8A3D, fill #000000, padding 40px */}
-        <Reveal delay={120}>
-          <div
-            className="relative mx-auto mt-14 hidden aspect-[2/1] w-full max-w-4xl rounded-[20px] border-2 border-accent bg-black p-10 md:block"
-            aria-hidden="true"
-          >
-            {/* Concentric ellipses */}
-            {[0, 1, 2].map((ring) => (
-              <div
-                key={ring}
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-accent/25"
-                style={{
-                  width: `${[52, 76, 96][ring]}%`,
-                  height: `${[52, 80, 108][ring]}%`,
-                }}
-              />
-            ))}
-            {/* Centre glow */}
-            <div className="animate-glow absolute top-1/2 left-1/2 flex h-28 w-28 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-gradient-to-br from-accent-light via-accent to-accent-deep text-center">
-              <span className="px-2 text-xs font-bold text-white uppercase">
-                Pay
+    <section
+      id="payments"
+      className="relative mx-auto mt-[150px] flex w-full max-w-[1464px] flex-col items-center px-4 sm:px-6 lg:px-8"
+    >
+      <Reveal className="w-full max-w-[885px]">
+        <div className="flex flex-col items-center gap-8">
+          <SectionHeading
+            sparkles
+            pill="Payment Methods"
+            title={
+              <>
+                <span className="text-accent">10+ Payment Methods Available</span>
                 <br />
-                Station
-              </span>
-            </div>
-            {/* Logos on the rings */}
-            {ORBIT_LOGOS.map((logo) => (
-              <span
-                key={logo.label}
-                style={orbitStyle(logo.ring, logo.angle)}
-                className={cn(
-                  "absolute rounded-full border px-3 py-1.5 text-xs font-semibold whitespace-nowrap",
-                  logo.label === "bKash" || logo.label === "Nagad"
-                    ? "border-accent/50 bg-accent/15 text-accent-light"
-                    : "border-border bg-card text-foreground shadow-lg shadow-black/40",
-                )}
-              >
-                {logo.label}
-              </span>
-            ))}
-          </div>
-        </Reveal>
+                For International User and Local Users
+              </>
+            }
+            description={
+              <p>
+                Visa, Mastercard, American Express, UnionPay, bKash, Nagad, Rocket, Upay, OK Wallet,
+                Tap, Islamic Wallet, CellFin, MTB, CityTouch, Dmoney, MCash, DBL Nexus, and
+                MeghnaPlay — all accepted. <br className="hidden md:block" />
+                Every transaction is verified through Pay Station and EPS gateways.
+              </p>
+            }
+            descriptionClassName="max-w-[673px]"
+          />
+          <Button size="lg">
+            Create An Account
+            <ArrowUpRight />
+          </Button>
+        </div>
+      </Reveal>
 
-        {/* All methods as badges (always visible; the full list on mobile) */}
-        <Reveal delay={100}>
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-2.5">
-            {METHODS.map((method) => (
-              <span
-                key={method}
-                className="rounded-full border border-border bg-card px-4 py-2 text-sm text-muted transition-colors hover:border-accent/50 hover:text-foreground"
-              >
-                {method}
-              </span>
-            ))}
-          </div>
-        </Reveal>
-      </Container>
+      <Reveal delay={120} className="w-full">
+        <Orbit />
+      </Reveal>
     </section>
   );
 }
